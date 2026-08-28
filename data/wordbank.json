@@ -1,0 +1,249 @@
+{
+ "updated_at": "2026-08-28 22:33:25",
+ "words": {
+  "fire": {
+   "en": "Fire",
+   "zh": "火",
+   "phonetic": "发耶",
+   "first_seen": "2026-08-23",
+   "seen_count": 2,
+   "last_seen": "2026-08-26",
+   "next_review": "2026-08-28",
+   "history": [
+    {
+     "date": "2026-08-23",
+     "project": "消防员叔叔来啦",
+     "project_id": "20260823233703_e5fb47"
+    },
+    {
+     "date": "2026-08-26",
+     "project": "小鸭子消防员的救援任务",
+     "project_id": "20260826030722_e53cc7"
+    }
+   ]
+  },
+  "fire truck": {
+   "en": "Fire truck",
+   "zh": "消防车",
+   "phonetic": "发耶戳",
+   "first_seen": "2026-08-23",
+   "seen_count": 4,
+   "last_seen": "2026-08-26",
+   "next_review": "2026-09-02",
+   "history": [
+    {
+     "date": "2026-08-23",
+     "project": "消防员叔叔来啦",
+     "project_id": "20260823233703_e5fb47"
+    },
+    {
+     "date": "2026-08-24",
+     "project": "小猫咪消防员",
+     "project_id": "20260824002456_bd6e4f"
+    },
+    {
+     "date": "2026-08-24",
+     "project": "小松鼠消防员的紧急救援",
+     "project_id": "20260824004225_443382"
+    },
+    {
+     "date": "2026-08-26",
+     "project": "小猫消防员米米",
+     "project_id": "20260826013045_3864cd"
+    }
+   ],
+   "pos": "短语",
+   "ipa": "/ˈfaɪər trʌk/",
+   "bl": 300
+  },
+  "helmet": {
+   "en": "Helmet",
+   "zh": "头盔",
+   "phonetic": "黑摸头",
+   "first_seen": "2026-08-23",
+   "seen_count": 2,
+   "last_seen": "2026-08-26",
+   "next_review": "2026-08-28",
+   "history": [
+    {
+     "date": "2026-08-23",
+     "project": "消防员叔叔来啦",
+     "project_id": "20260823233703_e5fb47"
+    },
+    {
+     "date": "2026-08-26",
+     "project": "小鸭子消防员的救援任务",
+     "project_id": "20260826030722_e53cc7"
+    }
+   ]
+  },
+  "swim": {
+   "en": "swim",
+   "zh": "游泳",
+   "phonetic": "司微姆",
+   "first_seen": "2026-08-24",
+   "seen_count": 2,
+   "last_seen": "2026-08-26",
+   "next_review": "2026-08-28",
+   "history": [
+    {
+     "date": "2026-08-24",
+     "project": "小鸭子花花学游泳",
+     "project_id": "20260824002317_cd4fef"
+    },
+    {
+     "date": "2026-08-26",
+     "project": "小鸭子消防员的救援任务",
+     "project_id": "20260826030722_e53cc7"
+    }
+   ]
+  },
+  "happy": {
+   "en": "happy",
+   "zh": "开心",
+   "phonetic": "哈皮",
+   "first_seen": "2026-08-24",
+   "seen_count": 2,
+   "last_seen": "2026-08-26",
+   "next_review": "2026-08-28",
+   "history": [
+    {
+     "date": "2026-08-24",
+     "project": "小鸭子花花学游泳",
+     "project_id": "20260824002317_cd4fef"
+    },
+    {
+     "date": "2026-08-26",
+     "project": "小松鼠的蛋糕日",
+     "project_id": "20260826181607_7f5d67"
+    }
+   ],
+   "pos": "形容词",
+   "ipa": "/ˈhæpi/",
+   "bl": 200
+  },
+  "water": {
+   "en": "water",
+   "zh": "水",
+   "phonetic": "沃特",
+   "first_seen": "2026-08-24",
+   "seen_count": 2,
+   "last_seen": "2026-08-26",
+   "next_review": "2026-08-28",
+   "history": [
+    {
+     "date": "2026-08-24",
+     "project": "小鸭子花花学游泳",
+     "project_id": "20260824002317_cd4fef"
+    },
+    {
+     "date": "2026-08-26",
+     "project": "小松鼠的蛋糕日",
+     "project_id": "20260826181607_7f5d67"
+    }
+   ],
+   "pos": "名词",
+   "ipa": "/ˈwɔːtə/",
+   "bl": 200
+  },
+  "firefighter": {
+   "en": "firefighter",
+   "zh": "消防员",
+   "phonetic": "费尔火耶",
+   "first_seen": "2026-08-24",
+   "seen_count": 2,
+   "last_seen": "2026-08-26",
+   "next_review": "2026-08-28",
+   "history": [
+    {
+     "date": "2026-08-24",
+     "project": "小猫咪消防员",
+     "project_id": "20260824002456_bd6e4f"
+    },
+    {
+     "date": "2026-08-26",
+     "project": "小猫消防员米米",
+     "project_id": "20260826013045_3864cd"
+    }
+   ]
+  },
+  "siren": {
+   "en": "siren",
+   "zh": "警笛",
+   "phonetic": "赛润",
+   "first_seen": "2026-08-24",
+   "seen_count": 2,
+   "last_seen": "2026-08-26",
+   "next_review": "2026-08-28",
+   "history": [
+    {
+     "date": "2026-08-24",
+     "project": "小猫咪消防员",
+     "project_id": "20260824002456_bd6e4f"
+    },
+    {
+     "date": "2026-08-26",
+     "project": "小松鼠的蛋糕日",
+     "project_id": "20260826181607_7f5d67"
+    }
+   ],
+   "pos": "名词",
+   "ipa": "/ˈsaɪrən/",
+   "bl": 500
+  },
+  "fireman": {
+   "en": "fireman",
+   "zh": "消防员",
+   "phonetic": "非儿门",
+   "first_seen": "2026-08-24",
+   "seen_count": 1,
+   "last_seen": "2026-08-24",
+   "next_review": "2026-08-25",
+   "history": [
+    {
+     "date": "2026-08-24",
+     "project": "小松鼠消防员的紧急救援",
+     "project_id": "20260824004225_443382"
+    }
+   ],
+   "pos": "名词",
+   "ipa": "/ˈfaɪərmæn/",
+   "bl": 300
+  },
+  "emergency": {
+   "en": "emergency",
+   "zh": "紧急情况",
+   "phonetic": "诶么节奏sei",
+   "first_seen": "2026-08-24",
+   "seen_count": 1,
+   "last_seen": "2026-08-24",
+   "next_review": "2026-08-25",
+   "history": [
+    {
+     "date": "2026-08-24",
+     "project": "小松鼠消防员的紧急救援",
+     "project_id": "20260824004225_443382"
+    }
+   ],
+   "pos": "名词",
+   "ipa": "/ɪˈmɜːrdʒənsi/",
+   "bl": 600
+  },
+  "save": {
+   "en": "save",
+   "zh": "拯救",
+   "phonetic": "塞夫",
+   "first_seen": "2026-08-26",
+   "seen_count": 1,
+   "last_seen": "2026-08-26",
+   "next_review": "2026-08-27",
+   "history": [
+    {
+     "date": "2026-08-26",
+     "project": "小猫消防员米米",
+     "project_id": "20260826013045_3864cd"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,22 @@
+# 机密文件（令牌 / API 密钥 / 证书私钥）—— 绝不入库
+scripts/secret.cmd
+scripts/*.key
+scripts/*.pfx
+scripts/*.pem
+
+# 第三方二进制
+scripts/frpc.exe
+
+# 运行数据与生成产物
+data/images/
+data/backups/
+
+# 日志与临时文件
+*.log
+_qc_imgs.json
+_t7.json
+_pdfpage1_small.jpg
+
+# Python
+__pycache__/
+*.pyc

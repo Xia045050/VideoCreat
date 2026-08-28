@@ -1,0 +1,196 @@
+{
+  "id": "20260826181607_7f5d67",
+  "theme": "帮妈妈做蛋糕",
+  "title": "小松鼠的蛋糕日",
+  "words": [
+    {
+      "en": "happy",
+      "zh": "开心",
+      "phonetic": "哈皮",
+      "pos": "形容词",
+      "ipa": "/ˈhæpi/",
+      "bl": 200
+    },
+    {
+      "en": "water",
+      "zh": "水",
+      "phonetic": "沃特",
+      "pos": "名词",
+      "ipa": "/ˈwɔːtə/",
+      "bl": 200
+    },
+    {
+      "en": "siren",
+      "zh": "警笛",
+      "phonetic": "赛润",
+      "pos": "名词",
+      "ipa": "/ˈsaɪrən/",
+      "bl": 500
+    }
+  ],
+  "word_cards": [
+    {
+      "en": "happy",
+      "zh": "开心",
+      "phonetic": "哈皮",
+      "img_url": "https://platform-outputs.agnes-ai.space/images/t2i/task_gUN11OK6UiBzM5BYFX9oriK2Wdh47Zbx/output_7c1c72b50819456c8be5317f4bef86eb.png",
+      "file": "w1_1787907754.jpg",
+      "updated_at": "2026-08-28 23:37:34",
+      "pos": "形容词",
+      "ipa": "/ˈhæpi/",
+      "prompt_en": "A cute cartoon happy (开心), the happy is the only subject, big and centered, solid cream plain background, cute flashcard illustration style, simple clean composition, bright cheerful colors, no text, no letters, no watermark, no other objects",
+      "bl": 200
+    },
+    {
+      "en": "water",
+      "zh": "水",
+      "phonetic": "沃特",
+      "img_url": "https://platform-outputs.agnes-ai.space/images/t2i/task_VRhGmvXNc0e1n7aqXq0bBTJIrafu3sVs/output_3867459b731c4415a30d3770c8c9088f.png",
+      "file": "w2_1787909496.jpg",
+      "updated_at": "2026-08-28 23:37:34",
+      "pos": "名词",
+      "ipa": "/ˈwɔːtə/",
+      "prompt_en": "A cute cartoon clear blue water drop and water wave, the water is the only subject, big and centered, solid mint plain background, cute flashcard illustration style, simple clean composition, bright cheerful colors, clean and fresh atmosphere, dynamic and lively with flowing wave motion, rounded soft shapes, no text, no letters, no watermark, no other objects, 16:9 wide composition",
+      "bl": 200
+    },
+    {
+      "en": "siren",
+      "zh": "警笛",
+      "phonetic": "赛润",
+      "img_url": "https://platform-outputs.agnes-ai.space/images/t2i/task_cFOrWMLrvph4DasOro0DwJbjZvYDhjEN/output_18d92e3f0fd046ba8799b48ef9603483.png",
+      "file": "w3_1787909416.jpg",
+      "updated_at": "2026-08-28 23:37:34",
+      "pos": "名词",
+      "ipa": "/ˈsaɪrən/",
+      "prompt_en": "A cute cartoon emergency alarm siren with a flashing light, bright red color, cartoon illustration style, the siren is the only subject, big and centered, simple clean composition, bright cheerful colors, dynamic and lively pose, no text, no letters, no watermark, no other objects, no mermaid, no person, no animal",
+      "bl": 500
+    }
+  ],
+  "story": "小松鼠朵朵穿着漂亮的围裙，蹦蹦跳跳地走进厨房，今天要帮妈妈做蛋糕，心里特别开心。\n\n妈妈把面粉和鸡蛋放在桌上，朵朵端起小碗，倒进一些水，用小勺子认真地搅拌均匀。\n\n面糊调好了，妈妈把烤盘放进烤箱，设置好时间，朵朵搬来小凳子坐在旁边耐心地等。\n\n突然，烤箱里冒出黑烟！原来时间设置错了，蛋糕快烤焦了，朵朵急得直跺脚。\n\n就在这时，窗外传来一阵刺耳的警笛声——警笛声——\n\n原来是森林消防队的猫队长开着消防车赶来，迅速打开了烤箱门。\n\n猫队长检查后说：\"没关系，重新做一个就好！\"还夸朵朵是个勇敢的宝宝。\n\n妈妈重新开始做蛋糕，这次朵朵乖乖地站在旁边，认真看着每一个步骤。\n\n叮！蛋糕烤好了，金黄香软的蛋糕散发着诱人的香气。\n\n朵朵咬了一口，甜得眼睛弯成了月牙，开心地扑进妈妈怀里，大家一起分享这个美味的蛋糕。",
+  "character": "A cute little squirrel wearing a pink floral apron, a yellow chef's hat, and a red bow tie.",
+  "story_en": "One day, a little squirrel named Duoduo wanted to help her mom make a cake. Duoduo put on a nice apron. She was very happy. In the kitchen, Mom put flour and eggs on the table. Duoduo took a small bowl. She poured some water in it. Then she stirred it with a spoon. The mix was ready. Mom put the pan in the oven. Duoduo sat on a small chair and waited. Suddenly, black smoke came out! The cake was almost burnt. Duoduo was worried. Then she heard a siren — siren — siren — outside the window. It was Captain Cat from the forest fire team. He drove his fire truck here quickly. He opened the oven door. Captain Cat said, \"Don't worry. Let's make another one!\" He said Duoduo was brave. Mom started again. Duoduo stood by and watched carefully. Ding! The cake was done. It was warm and sweet. Duoduo took a bite. Her eyes smiled like crescent moons. She was so happy. She hugged her mom. Everyone shared the yummy cake. Let's learn some words. Happy, water, siren. Can you say it? Happy, water, siren. Great job!",
+  "scenes": [
+    {
+      "n": 1,
+      "text": "小松鼠朵朵穿着漂亮的围裙，蹦蹦跳跳地走进厨房，今天要帮妈妈做蛋糕，心里特别开心。",
+      "text_en": "One day, a little squirrel named Duoduo wanted to help her mom make a cake. Duoduo put on a nice apron. She was very happy.",
+      "prompt_en": "A cute little squirrel in pink floral apron and yellow chef hat hopping excitedly into a cozy kitchen, carrying a wooden spoon, morning sunlight streaming through window",
+      "img_url": "https://platform-outputs.agnes-ai.space/images/i2i/task_3O5nZYCRv49jR8ZBBryBtQbU95MKNDBg/output.png",
+      "file": "s01_1787889455_0.png",
+      "updated_at": "2026-08-28 11:57:55",
+      "photos": [
+        {
+          "file": "s01_1787889455_0.png",
+          "img_url": "https://platform-outputs.agnes-ai.space/images/i2i/task_3O5nZYCRv49jR8ZBBryBtQbU95MKNDBg/output.png",
+          "prompt_en": "A cute little squirrel in pink floral apron and yellow chef hat hopping excitedly into a cozy kitchen, carrying a wooden spoon, morning sunlight streaming through window",
+          "updated_at": "2026-08-28 11:57:55",
+          "qc_ok": true,
+          "qc_issues": []
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "text": "妈妈把面粉和鸡蛋放在桌上，朵朵端起小碗，倒进一些水，用小勺子认真地搅拌均匀。",
+      "text_en": "In the kitchen, Mom put flour and eggs on the table. Duoduo took a small bowl. She poured some water in it. Then she stirred it with a spoon.",
+      "prompt_en": "A cute little squirrel in pink apron carefully pouring water from a small bowl into a mixing bowl with flour and eggs, stirring with a wooden spoon, kitchen counter close-up",
+      "img_url": null,
+      "file": null,
+      "updated_at": "2026-08-26 18:16:07"
+    },
+    {
+      "n": 3,
+      "text": "面糊调好了，妈妈把烤盘放进烤箱，设置好时间，朵朵搬来小凳子坐在旁边耐心地等。",
+      "text_en": "The mix was ready. Mom put the pan in the oven. Duoduo sat on a small chair and waited.",
+      "prompt_en": "A mother squirrel placing a baking tray into an oven, a cute little squirrel in pink apron sitting on a small stool beside her, waiting patiently, warm kitchen atmosphere",
+      "img_url": null,
+      "file": null,
+      "updated_at": "2026-08-26 18:16:07"
+    },
+    {
+      "n": 4,
+      "text": "突然，烤箱里冒出黑烟！原来时间设置错了，蛋糕快烤焦了，朵朵急得直跺脚。",
+      "text_en": "Suddenly, black smoke came out! The cake was almost burnt. Duoduo was worried.",
+      "prompt_en": "Dark smoke billowing from an oven in a kitchen, alarm lights flashing red, baking tray visible inside with charred edges, sense of urgency and panic",
+      "img_url": null,
+      "file": null,
+      "updated_at": "2026-08-26 18:16:07"
+    },
+    {
+      "n": 5,
+      "text": "就在这时，窗外传来一阵刺耳的警笛声——警笛声——",
+      "text_en": "Then she heard a siren — siren — siren — outside the window.",
+      "prompt_en": "Fire truck lights flashing red and blue outside a kitchen window, siren waves visible in the air, dramatic lighting, urgent atmosphere",
+      "img_url": null,
+      "file": null,
+      "updated_at": "2026-08-26 18:16:07"
+    },
+    {
+      "n": 6,
+      "text": "原来是森林消防队的猫队长开着消防车赶来，迅速打开了烤箱门。",
+      "text_en": "It was Captain Cat from the forest fire team. He drove his fire truck here quickly. He opened the oven door.",
+      "prompt_en": "A red fire truck speeding down a forest road with lights flashing, a wise cat firefighter in uniform jumping off the truck and running toward a smoky kitchen, dynamic action scene",
+      "img_url": null,
+      "file": null,
+      "updated_at": "2026-08-26 18:16:07"
+    },
+    {
+      "n": 7,
+      "text": "猫队长检查后说：没关系，重新做一个就好！还夸朵朵是个勇敢的宝宝。",
+      "text_en": "Captain Cat said, \"Don't worry. Let's make another one!\" He said Duoduo was brave.",
+      "prompt_en": "A kind cat firefighter in uniform gently patting a cute little squirrel's head, both smiling, kitchen background with smoke clearing, reassuring atmosphere",
+      "img_url": null,
+      "file": null,
+      "updated_at": "2026-08-26 18:16:07"
+    },
+    {
+      "n": 8,
+      "text": "妈妈重新开始做蛋糕，这次朵朵乖乖地站在旁边，认真看着每一个步骤。",
+      "text_en": "Mom started again. Duoduo stood by and watched carefully.",
+      "prompt_en": "A mother squirrel mixing fresh batter in a bowl, a cute little squirrel in pink apron standing on a step stool watching intently, holding a spatula, sunny kitchen scene",
+      "img_url": null,
+      "file": null,
+      "updated_at": "2026-08-26 18:16:07"
+    },
+    {
+      "n": 9,
+      "text": "叮！蛋糕烤好了，金黄香软的蛋糕散发着诱人的香气。",
+      "text_en": "Ding! The cake was done. It was warm and sweet.",
+      "prompt_en": "A golden fluffy cake being lifted out of an oven on a baking tray, steam rising, kitchen timer ringing, warm golden light, delicious smelling cake close-up",
+      "img_url": null,
+      "file": null,
+      "updated_at": "2026-08-26 18:16:07"
+    },
+    {
+      "n": 10,
+      "text": "朵朵咬了一口，甜得眼睛弯成了月牙，开心地扑进妈妈怀里，大家一起分享这个美味的蛋糕。",
+      "text_en": "Duoduo took a bite. Her eyes smiled like crescent moons. She was so happy. She hugged her mom. Everyone shared the yummy cake. Let's learn some words. Happy, water, siren. Can you say it? Happy, water, siren. Great job!",
+      "prompt_en": "A cute little squirrel in pink apron taking a big bite of cake, eyes closed in delight, jumping happily into mother squirrel's arms, crumbs on whiskers, joyful family moment",
+      "img_url": null,
+      "file": null,
+      "updated_at": "2026-08-26 18:16:07"
+    },
+    {
+      "n": 11,
+      "text": "小朋友们，跟我读！happy，water，siren！你们真棒！（每个单词之间停顿1秒）",
+      "text_en": "Kids, follow me! Repeat after me: happy! water! siren! Great job! (pause 1 second between words)",
+      "prompt_en": "The little animal protagonist stands in front of a small classroom blackboard, waving one paw and smiling warmly, teaching children to say the words, bright cheerful classroom with crayons and picture books, cute and friendly",
+      "img_url": null,
+      "file": null,
+      "updated_at": "2026-08-26 18:17:20"
+    }
+  ],
+  "videos": [],
+  "created_at": "2026-08-26 18:16:07",
+  "updated_at": "2026-08-28 17:31:41",
+  "character_refs": {
+    "protagonist": {
+      "file": "character_ref_1787889226_0.png",
+      "img_url": "https://platform-outputs.agnes-ai.space/images/t2i/task_3JjZQgYhRdm2yuzIt1UFJCbxhkItBITe/output_0d82259690994453a3e74d9e12203dfa.png",
+      "prompt_en": "Full body standalone character design of the main character: A cute little squirrel wearing a pink floral apron, a yellow chef's hat, and a red bow tie., standing upright, front view, centered, plain light solid-color background, whole body clearly visible from head to feet, single character only, no other characters, no props, no text, children's cartoon picture book style, bright soft colors, cute rounded character design",
+      "updated_at": "2026-08-28 11:54:07",
+      "qc_ok": true,
+      "qc_issues": []
+    }
+  }
+}
