@@ -83,7 +83,7 @@ STORY_PROMPT_TPL = """你是儿童英语启蒙故事编剧。用户会给一个�
 4. 故事结尾自然地引出并重复这些英文单词。
 5. 故事要口语化、有趣、有画面感，适合家长口播或配音。
 6. 把故事切分为正好10个场景，每个场景给出：中文段落文本（每幕1-2句话）+ 适合AI生图的英文图片提示词（卡通绘本风，主角小动物形象一致）。英文图片提示词必须包含具体的动作动词（如奔跑、跳跃、挥手、泼水、扑火、飞驰、呼救、跳舞等），画面要有动感，避免静态摆拍。大多数场景画面里要出现主角小动物；但允许个别场景不出现主角（例如刺耳的警报声、着火的厨房、飞驰的消防车等以环境/事物为主的气氛画面），这样画面更丰富、不单调。若某幕不需要主角出现，在该幕JSON里加"no_protagonist": true，且其提示词只描述环境/事物的动态（如火焰翻腾、警灯闪烁）、不提到主角。
-7. 额外输出主角的"定妆描述"："character"——一句英文，描述主角小动物固定不变的服饰与外观（服装、帽子、配饰、颜色等），供所有分镜图片提示词保持一致（每张图里主角的服饰必须完全相同）。
+7. 额外输出主角的"定妆描述"："character"——一句英文，**非常详细**地描述主角固定不变的外观：物种与毛色、眼睛颜色、每一件服饰（衣服/帽子/背心/围巾/鞋子等）的颜色与样式细节、配饰、以及 1-2 个便于识别的特征（如尾巴尖是白色）。至少 40 个英文单词。这份描述会用于生成角色参考图并约束所有分镜，必须足够详细才能保证每张图高度一致。
 
 只输出一个 JSON 对象，格式：
 {{"title":"故事标题","words":[{{"en":"英文","zh":"中文意思"}}],"story":"完整故事文本","character":"主角固定服饰外观的英文描述（一句话，不超过25个词）","scenes":[{{"text":"场景中文段落","prompt_en":"英文图片提示词","no_protagonist":false}}]}}
@@ -189,10 +189,10 @@ ANIMAL_KEYWORDS = ("小兔", "兔子", "小猫", "小猫咪", "小狗", "小狗�
                    "小青蛙", "青蛙", "小企鹅", "企鹅", "小猫头鹰", "猫头鹰", "小浣熊", "浣熊",
                    "小鹿", "梅花鹿", "小熊猫", "小考拉", "考拉", "小仓鼠", "仓鼠", "小猴子", "猴子")
 
-VIDEO_PROMPT_TPL = "让这张绘本画面动起来：动作轻柔自然、流畅生动，保持角色的外形和服装完全一致，镜头轻微平移推拉，明亮愉快的氛围，绘本卡通风格，画面中不要出现任何文字。"
+VIDEO_PROMPT_TPL = "让这张绘本画面动起来：动作轻柔自然、流畅生动，保持角色的外形和服装完全一致，镜头轻微平移推拉，明亮愉快的氛围，绘本卡通风格，角色不说话（不要出现讲话般反复张合的口型），但喜怒哀乐表情自然呈现（大笑、哭泣时嘴巴自然张开没有问题），画面中不要出现任何文字。"
 
 # 主角定妆描述模板：从已有故事推导主角固定服饰（用于旧项目的图片服饰一致性）
-CHARACTER_TPL = """你是儿童绘本角色设计师。根据下面的中文故事和第一幕的英文图片提示词，用一句英文描述主角小动物固定不变的服饰与外观（服装、帽子、配饰、颜色），供所有分镜图片保持一致。
+CHARACTER_TPL = """你是儿童绘本角色设计师。根据下面的中文故事和第一幕的英文图片提示词，用一句英文**非常详细**地描述主角小动物固定不变的外观：物种与毛色、眼睛颜色、每一件服饰的颜色与样式、配饰、1-2 个便于识别的特征，至少 40 个英文单词，供所有分镜图片保持一致。
 
 【中文故事】
 {story}
@@ -218,12 +218,13 @@ def fixed_drill_scene(proj):
     if len(scenes) < 10 or not words:
         return None
     zh = "，".join(w.get("en", "") for w in words if w.get("en"))
-    en = "! ".join(w.get("en", "") for w in words if w.get("en")) + "!"
     if not zh:
         return None
+    # 带读幕台词本身即中英混合（中文指令 + 英文单词），中英两行保持一致
+    mixed = f"{DRILL_MARK}{zh}！你们真棒！（每个单词之间停顿1秒）"
     return {
-        "text": f"{DRILL_MARK}{zh}！你们真棒！（每个单词之间停顿1秒）",
-        "text_en": f"Kids, follow me! Repeat after me: {en} Great job! (pause 1 second between words)",
+        "text": mixed,
+        "text_en": mixed,
         "prompt_en": DRILL_SCENE_PROMPT,
     }
 
@@ -274,7 +275,10 @@ def apply_fixed_drill_scene(proj):
 _MUTEX = threading.Lock()
 _GEN_LOCKS = {}
 _GEN_LOCKS_GUARD = threading.Lock()
-_LONG_POST_KEYS = {"scenes", "character-ref", "word-images", "story-pdf", "collect", "videos", "eng"}
+_LONG_POST_KEYS = {"scenes", "character-ref", "word-images", "story-pdf", "collect", "videos", "eng", "voiceover"}
+# 单次生图请求的总时间预算（秒）：外部生图/校验服务慢或故障时，
+# 在预算内尽快返回明确错误，避免长时间占住项目生成锁导致其它任务全部卡住。
+GEN_TIME_BUDGET = 360
 
 
 def _gen_lock(pid):
@@ -312,6 +316,60 @@ def atomic_write_json(path, obj):
 
 def project_path(pid):
     return safe_join(DATA_DIR, pid + ".json")
+
+AUDIO_DIR = os.path.join(DATA_DIR, "audio")
+
+
+def project_audio_dir(pid):
+    d = os.path.join(AUDIO_DIR, pid)
+    try:
+        os.makedirs(d, exist_ok=True)
+    except OSError:
+        pass
+    return d
+
+
+def _ffprobe_duration(path):
+    """用 ffprobe 读音频时长（秒），失败返回 0。"""
+    import subprocess as _sp
+    try:
+        r = _sp.run(["ffprobe", "-v", "error", "-show_entries", "format=duration",
+                     "-of", "default=noprint_wrappers=1:nokey=1", path],
+                    capture_output=True, text=True, timeout=60)
+        return float(r.stdout.strip().splitlines()[-1])
+    except Exception:
+        return 0.0
+
+
+def _ffmpeg_exe():
+    import shutil
+    p = shutil.which("ffmpeg")
+    if p:
+        return p
+    import glob
+    hits = glob.glob(r"C:\Users\80719\AppData\Local\Microsoft\WinGet\Packages\*ffmpeg*\bin\ffmpeg.exe")
+    return hits[0] if hits else "ffmpeg"
+
+
+def _concat_audio(files, out_path):
+    """用 ffmpeg 把多段（可能不同格式）音频拼接为一个文件。返回 (成功, 错误信息)。"""
+    import subprocess as _sp
+    try:
+        inputs = []
+        fc = ""
+        for i, f in enumerate(files):
+            inputs += ["-i", f]
+            fc += "[%d:a]" % i
+        fc += "concat=n=%d:v=0:a=1[out]" % len(files)
+        cmd = [_ffmpeg_exe(), "-y", *inputs, "-filter_complex", fc, "-map", "[out]", "-b:a", "128k", out_path]
+        r = _sp.run(cmd, capture_output=True, timeout=600)
+        if os.path.isfile(out_path) and os.path.getsize(out_path) > 1000:
+            return True, ""
+        err = (r.stderr or b"")[-300:].decode("utf-8", errors="replace")
+        return False, err or ("输出文件异常: %s" % out_path)
+    except Exception as e:
+        return False, str(e)
+
 
 def project_images_dir(pid):
     p = safe_join(IMAGES_DIR, pid)
@@ -690,6 +748,60 @@ def extract_json(text):
                     return None
     return None
 
+
+def extract_json_list(text):
+    """Extract first JSON array from text (handle markdown fences)."""
+    text = text.strip()
+    text = re.sub(r'^```(?:json)?\s*', '', text)
+    text = re.sub(r'\s*```$', '', text)
+    text = text.strip()
+    start = text.find("[")
+    end = text.rfind("]")
+    if start >= 0 and end > start:
+        try:
+            return json.loads(text[start:end + 1])
+        except Exception:
+            pass
+    try:
+        return json.loads(text)
+    except Exception:
+        return None
+
+
+def translate_chunks_to_zh(chunks):
+    """把英文字幕短句逐条翻译成简短中文（儿童字幕，一条对一条，不合并不省略）。
+
+    要求模型返回「编号→中文」JSON 对象，用编号一一对应，杜绝数组错位/漏条导致的对不齐。
+    成功返回与 chunks 等长的中文列表；失败返回 None（调用方回退到原配对逻辑）。
+    """
+    if not chunks:
+        return None
+    body = "\n".join("%d. %s" % (i + 1, c) for i, c in enumerate(chunks))
+    prompt = (
+        "把下面每条英文短句翻译成简短、口语化的中文儿童字幕。要求：\n"
+        "1. 逐条按顺序翻译，一条对一条，不要合并、不要省略、不要新增、不要解释\n"
+        "2. 每条中文不超过 25 个汉字，用儿童语气\n"
+        "3. 本来就是中文的行保持原样；单词卡类专有名词（如 fireman/fire truck）保留英文原词\n"
+        "发你下面这些短句：\n" + body +
+        "\n只输出一个 JSON 对象：键是编号（\"1\"、\"2\"…），值是对应的中文翻译。"
+        "例如 {\"1\":\"在森林里\",\"2\":\"住着一个\"}。不要输出数组或其他任何内容。"
+    )
+    for provider in ("agnes", "bigmodel"):
+        try:
+            text = llm_chat([{"role": "user", "content": prompt}], max_tokens=4000, provider=provider)
+            data = extract_json(text) if text else None
+            if isinstance(data, dict):
+                mapping = {str(k): str(v).strip() for k, v in data.items() if isinstance(v, str)}
+                # 缺失的编号：原本就是中文的行用原文兜底；其余留空（只有英文行）
+                out = [mapping.get(str(i)) or
+                       (chunks[i - 1] if re.search(r"[\u4e00-\u9fff]", chunks[i - 1]) else "")
+                       for i in range(1, len(chunks) + 1)]
+                if any(out):
+                    return out
+        except Exception as e:
+            print(f"[subtitle translate] {provider} error: {e}")
+    return None
+
 def validate_story(data):
     if not isinstance(data, dict):
         return False
@@ -917,6 +1029,100 @@ def normalize_outfit_prompt(prompt_en, character):
     return prompt_en
 
 
+GARMENT_WORDS = ("uniform", "vest", "helmet", "hat", "clothes", "jacket", "suit")
+
+
+def ensure_color_lock(proj):
+    """从主角定妆描述提取「服饰件 = 颜色」对照锁（一次性，缓存 proj['color_lock']）。
+
+    生成参考图与主角/双角色场景时以强调语法附加，硬约束服饰颜色，
+    防止生成模型受"消防员制服=深色"之类先验影响而随机变色。返回空串表示无。
+    """
+    cl = proj.get("color_lock")
+    if cl:
+        return cl
+    character = (proj.get("character") or "").strip()
+    if not character:
+        return ""
+    data = _pdf_llm_json(
+        "从下面主角形象设定中提取每个服饰件的颜色对照（键用英文服饰词）：\n「" + character + "」\n\n"
+        '只输出 JSON：{"pairs": [["uniform", "bright red"], ["helmet", "red"], ["vest", "neon yellow"]]}'
+        "（pairs 里每项是 [服饰英文词, 颜色英文短语]，有几种列几种）。不要其他文字。")
+    pairs = [p for p in (data.get("pairs") or []) if isinstance(p, list) and len(p) == 2
+             and all(isinstance(x, str) and x.strip() for x in p)]
+    if not pairs:
+        return ""
+    cl = "; ".join("%s = %s" % (a.strip(), b.strip()) for a, b in pairs)
+    proj["color_lock"] = cl
+    return cl
+COLOR_WORDS = ("red", "yellow", "blue", "orange", "green", "white", "black", "pink", "purple", "brown", "gray", "grey")
+
+
+CHARACTER_DETAIL_TPL = """你是儿童绘本角色设计师。把下面的主角形象描述扩充成一份「详细定妆描述」，画师将严格按它生成角色参考图和所有分镜：
+「{character}」
+
+要求：
+1. 必须包含：物种与毛色、眼睛颜色、每一件服饰（衣服/帽子/背心/围巾/鞋子等）的颜色与样式细节、配饰、以及 1-2 个便于识别的特征。
+2. 已有明确颜色的服饰件必须保持原颜色、原款式不变；缺颜色或缺细节的补上鲜艳和谐的儿童绘本配色与细节。
+3. 只描述外观，不要动作、不要场景；长度 40-70 个英文单词；只输出这一句英文描述，不要其他内容。"""
+
+
+def ensure_character_detail(proj):
+    """主角定妆描述不够详细（少于 20 词或全无颜色词）时，LLM 扩写成详细版并写回。
+
+    详细描述是参考图与所有分镜一致性的基础（颜色锁也从它提取）。返回（描述, 是否修改过）。
+    """
+    character = (proj.get("character") or "").strip()
+    if not character:
+        return character, False
+    if len(character.split()) >= 20 and any(c in character.lower() for c in COLOR_WORDS):
+        return character, False  # 已足够详细且带颜色
+    prompt = CHARACTER_DETAIL_TPL.format(character=character)
+    for provider in ("agnes", "bigmodel"):
+        text = llm_chat([{"role": "user", "content": prompt}], provider=provider)
+        out = (text or "").strip().strip('"').strip()
+        if out and not re.search(r"[一-鿿]", out) and len(out.split()) >= 20:
+            return out, True
+    return character, False
+
+
+def ensure_character_colors(proj):
+    """保证主角定妆描述里每个主要服饰件都有明确颜色。
+
+    参考图严格跟随定妆描述绘制：描述里"uniform/helmet"等缺颜色词时，
+    参考图会随机选色（如棕色制服），场景图又跟随参考图 → 全项目颜色随机漂移。
+    缺颜色时用 LLM 补全（如 firefighter uniform → bright red firefighter uniform）。
+    返回（描述, 是否修改过）。
+    """
+    character = (proj.get("character") or "").strip()
+    if not character:
+        return character, False
+    low = character.lower()
+    need = False
+    for g in GARMENT_WORDS:
+        p = low.find(g)
+        if p >= 0:
+            window = low[max(0, p - 40):p]
+            if not any(c in window for c in COLOR_WORDS):
+                need = True
+                break
+    if not need:
+        return character, False
+    prompt = (
+        "你是儿童绘本角色设计师。把下面的主角形象描述补全：给每一个服饰件"
+        "（制服/头盔/帽子/背心等）明确指定一个鲜艳和谐的儿童绘本配色"
+        "（例如消防员制服补成 bright red）；已经有明确颜色的服饰件必须保持原颜色不变，"
+        "保持原句结构和内容不变，只增加缺失的颜色词，长度不超过 32 个英文单词：\n「" + character + "」\n"
+        "只输出补全后的英文句子，不要其他内容。"
+    )
+    for provider in ("agnes", "bigmodel"):
+        text = llm_chat([{"role": "user", "content": prompt}], provider=provider)
+        out = (text or "").strip().strip('"').strip()
+        if out and not re.search(r"[一-鿿]", out) and len(out) > 10:
+            return out, True
+    return character, False
+
+
 # 常见动物英文词（用于从主角定妆描述里提取"主角物种词"，判断提示词是否写了主角）
 _ANIMAL_EN_WORDS = {"squirrel", "rabbit", "bunny", "cat", "kitten", "dog", "puppy", "duck", "bear",
                     "fox", "frog", "mouse", "chicken", "hen", "rooster", "sheep", "goat", "penguin",
@@ -1122,7 +1328,7 @@ def qc_photo(dest, expect):
         import subprocess as _sp
         qc_py = os.path.join(os.path.dirname(os.path.abspath(__file__)), "scripts", "qc_photo.py")
         r = _sp.run([VLM_PY, qc_py, "--image", dest, "--expect", json.dumps(expect)],
-                    capture_output=True, text=True, timeout=420, encoding="utf-8", errors="replace")
+                    capture_output=True, text=True, timeout=120, encoding="utf-8", errors="replace")
         for line in reversed((r.stdout or "").strip().splitlines()):
             line = line.strip()
             if line.startswith("{"):
@@ -1137,7 +1343,8 @@ SCENE_END_PROMPT_TPL = "{prompt}, the same scene and the same character, but a m
 CHARACTER_SHEET_TPL = ("Full body standalone character design of the main character: {character}, "
                        "standing upright, front view, centered, plain light solid-color background, "
                        "whole body clearly visible from head to feet, single character only, no other "
-                       "characters, no people, no children, no props, no text, cute cartoon storybook "
+                       "characters, no props, no text, mouth completely CLOSED with a gentle closed-mouth smile "
+                       "(no open mouth, no teeth showing), cute cartoon storybook "
                        "style, bright soft colors, cute rounded character design")
 
 # 角色标识规范化：去常见修饰词、别名归一到基础动物名
@@ -1175,15 +1382,16 @@ def animal_zh(key):
 
 
 def other_sheet_prompt(animal_en):
-    """非主角角色的形象参考图提示词（1:1 全身立绘，与主角模板同构）。"""
+    """非主角角色的形象参考图提示词（1:1 全身立绘，与主角模板同构，嘴巴同样闭合微笑）。"""
     cleaned = character_key("other", animal_en)
     if cleaned in ("other", ""):
         cleaned = "little animal"
     return (f"Full body standalone character design of a cute cartoon {cleaned}, "
             "standing upright, front view, centered, plain light solid-color background, "
             "whole body clearly visible from head to feet, single character only, no other "
-            "characters, no people, no children, no props, no text, cute cartoon storybook "
-            "style, bright soft colors, cute rounded character design")
+            "characters, no people, no children, no props, no text, mouth completely CLOSED "
+            "with a gentle closed-mouth smile (no open mouth, no teeth showing), cute cartoon "
+            "storybook style, bright soft colors, cute rounded character design")
 
 
 def migrate_character_ref(proj):
@@ -1309,7 +1517,7 @@ def generate_image(prompt_en, size="2K", ratio="16:9", attempts=2, reference=Non
         "Content-Type": "application/json"})
     for i in range(attempts):
         try:
-            with urlopen(req, timeout=240) as r:
+            with urlopen(req, timeout=120) as r:
                 d = json.loads(r.read().decode("utf-8"))
             url = d.get("data", [{}])[0].get("url")
             if url:
@@ -2021,6 +2229,8 @@ def refresh_videos(pid, proj):
             v["progress"] = result["progress"]
             if result["url"]:
                 v["url"] = result["url"]
+            if result["status"] in ("completed", "succeeded", "done", "success") and not v.get("completed_at"):
+                v["completed_at"] = now()
             if result["error"]:
                 v["error"] = result["error"]
             v["last_poll"] = now()
@@ -2065,6 +2275,124 @@ def _wait_video_rate():
 # 正在运行的视频批处理工作线程（项目ID → True），防止同一项目重复启动
 _VIDEO_WORKERS = {}
 
+
+def _start_worker(pid):
+    """同一项目只允许一个 worker 线程：多 worker 并发提交会互相踩限速导致全部卡死。"""
+    if pid in _VIDEO_WORKERS:
+        return
+    _VIDEO_WORKERS[pid] = True
+    threading.Thread(target=video_batch_worker, args=(pid,), daemon=True).start()
+
+
+def _iter_projects():
+    """遍历 data 目录下的全部项目文件（含非法文件跳过）。"""
+    for fn in os.listdir(DATA_DIR):
+        if not fn.endswith(".json"):
+            continue
+        try:
+            d = read_json(os.path.join(DATA_DIR, fn))
+        except Exception:
+            continue
+        if isinstance(d, dict) and d.get("id"):
+            yield d["id"], d
+
+
+def _video_poll_loop():
+    """后台轮询线程：不依赖页面是否打开，持续推进所有项目的视频任务状态。
+
+    同时兜底恢复两类遗留记录：排队/提交中但没有 task 的（服务重启断开），
+    以及卡在中间状态的（下次轮询继续推进）。
+    """
+    while True:
+        try:
+            for pid, proj in _iter_projects():
+                videos = proj.get("videos") or []
+                if not videos:
+                    continue
+                stuck = [v for v in videos
+                         if not v.get("task") and v.get("status") in ("queued", "submitting")]
+                if stuck:
+                    _start_worker(pid)  # 重启遗留的提交队列 → 重新拉起 worker
+                refresh_videos(pid, proj)
+        except Exception as e:
+            print(f"[video poll] error: {e}")
+        time.sleep(25)
+
+def extract_dialogue(text):
+    """从台词中提取角色"说出的话"（用于视频口型与台词对应）。没有返回空串。"""
+    text = (text or "").strip()
+    if not text:
+        return ""
+    if "跟我读" in text:  # 带读幕：带读的单词就是"说的话"
+        m = re.search(r"跟我读[!！]?\s*(.+?)(?:！你们|。|$)", text)
+        if m:
+            return m.group(1).strip()
+    m = re.search(r"[说喊讲道问答][:：]\s*([^。！？\n]{2,60})", text)
+    if m:
+        return m.group(1).strip()
+    m = re.search(r"[“\u201c]([^”\u201d]{2,60})[”\u201d]", text)
+    if m:
+        return m.group(1).strip()
+    return ""
+
+
+def video_fuse_prompt(keywords, scene_en="", scene_zh="", base="", frames=None, no_talk=True, dialogue_line=""):
+    """no_talk=True（默认）→ 角色不出现说话口型；False（最后一幕带读）→ 主角张嘴带读。"""
+    """把用户输入的关键词/一句话理解融合成完整的视频提示词（中文）。
+
+    frames=(首帧画面描述, 尾帧画面描述) 时生成「过渡式」提示词：描述从首帧自然演变到
+    尾帧的连续运动（首尾帧模式的关键——否则两张图差异大时过渡会非常生硬）。
+    无关键词返回 base（默认模板）；LLM 失败时退化为「默认提示词 + 额外要求」。
+    """
+    kw = (keywords or "").strip()
+    base = (base or "").strip() or VIDEO_PROMPT_TPL
+    # 说话口型规则：台词中有对话 → 说话口型与台词对应；无对话 → 角色不说话（表情仍可）
+    if dialogue_line:
+        talk_rule = ("该幕有角色在说话（台词：「%s」）——说话角色的嘴巴要有与这句台词对应的说话口型，"
+                     "自然开合把这句话说完，说完后闭合" % dialogue_line)
+    else:
+        talk_rule = "该幕没有对话：角色不说话，不要出现讲话般反复张合的口型；喜怒哀乐表情自然呈现（大笑哭泣时嘴巴张开没问题）"
+    if frames and len(frames) == 2 and (frames[0] or frames[1]):
+        prompt_t = (
+            "你是儿童绘本动画视频提示词设计师。一段视频由首尾两帧定义：\n"
+            "【首帧画面】" + (frames[0] or "")[:320] + "\n"
+            "【尾帧画面】" + (frames[1] or "")[:320] + "\n"
+            + ("这一幕的台词：" + (scene_zh or scene_en or "") + "\n" if (scene_zh or scene_en) else "")
+            + ("用户的额外要求：" + kw + "\n" if kw else "")
+            + "\n请写这个视频的生成提示词：描述从首帧到尾帧自然连续的运动过程——"
+            "镜头如何运动、角色和场景如何从首帧状态平滑演变到尾帧状态，过程有因果关系、不跳跃；"
+            "首尾画面必须与上述两帧吻合；保持角色外形与服装完全一致；" + talk_rule + "；"
+            "明亮愉快的儿童绘本风格；画面中不要出现文字。中文输出，只输出提示词本身，不要解释。"
+        )
+    else:
+        prompt_t = (
+            "你是儿童绘本动画视频提示词设计师。当前的视频生成提示词：\n「" + base + "」\n"
+            + ("这一幕的台词：" + (scene_zh or scene_en or "") + "\n" if (scene_zh or scene_en) else "")
+            + "\n用户的修改要求（关键词或一句话）：" + kw + "\n\n"
+            "理解用户要求的含义，把它们自然融合进提示词，重新组织成一个完整、连贯的视频生成提示词："
+            "保持角色外形与服装完全一致；" + talk_rule + "；"
+            "只按用户要求调整动作/镜头/氛围等；其余内容保持原样；"
+            "画面中不要出现文字字幕。中文输出，只输出提示词本身，不要解释，不要引号。"
+        )
+    for provider in ("agnes", "bigmodel"):
+        text = llm_chat([{"role": "user", "content": prompt_t}], provider=provider)
+        out = (text or "").strip().strip('"').strip()
+        if out and len(out) > 10:
+            # 说话规则作为硬性后缀追加，防止 LLM 整理时丢掉该约束
+            if dialogue_line:
+                out += "。该幕角色正在说话：「%s」——口型与这句台词对应，说完后闭合" % dialogue_line
+            else:
+                out += "。该幕没有对话：角色不说话，不要出现讲话般反复张合的口型；表情自然呈现"
+            return out
+    talk_suffix = ("。全程角色不说话：嘴巴保持微笑闭合，没有说话的口型" if no_talk
+                   else "。主角张嘴大声带读单词，说话口型清晰")
+    if frames and len(frames) == 2:
+        return ("镜头平滑跟随运动，画面从「" + (frames[0] or "起始状态")[:120] + "」自然连续地过渡到「"
+                + (frames[1] or "结束状态")[:120] + "」，动作流畅生动，保持角色外形与服装完全一致，"
+                "明亮愉快的绘本风格，画面中不要出现文字" + talk_suffix + "。额外要求：" + kw)
+    return base + "。额外要求：" + kw + talk_suffix
+
+
 def video_batch_worker(pid):
     """后台线程：每张图单独生成一段 7 秒视频（单图动态化，不跨图衔接），逐段提交。
 
@@ -2082,7 +2410,7 @@ def video_batch_worker(pid):
                 if not proj:
                     return
                 rec = next((v for v in proj.get("videos") or []
-                            if v.get("status") == "queued" and not v.get("task")), None)
+                            if not v.get("task") and v.get("status") in ("queued", "submitting")), None)
                 if not rec:
                     return  # 全部提交完毕
                 nonce = rec.setdefault("_nonce", uuid.uuid4().hex)
@@ -2181,16 +2509,23 @@ class Handler(BaseHTTPRequestHandler):
         return parts, query
 
     def _body_json(self):
-        """解析请求体 JSON；带了请求体但解析失败时抛错（由调用方返回 400），
-        避免静默变成 {} 导致「无缺失/无操作」的误导性成功响应。"""
+        """解析请求体 JSON（每个请求只读一次，重复调用返回缓存）。
+
+        带了请求体但解析失败时抛错（由调用方返回 500/400），
+        避免静默变成 {} 导致「无缺失/无操作」的误导性成功响应。
+        """
+        if hasattr(self, "_body_parsed"):
+            return self._body_parsed
         length = int(self.headers.get("Content-Length", 0) or 0)
         if length <= 0:
-            return {}
+            self._body_parsed = {}
+            return self._body_parsed
         raw = self.rfile.read(length)
         try:
-            return json.loads(raw.decode("utf-8"))
+            self._body_parsed = json.loads(raw.decode("utf-8"))
         except Exception:
             raise ValueError("请求体不是合法的 JSON")
+        return self._body_parsed
 
     def do_GET(self):
         parts, query = self._route()
@@ -2205,6 +2540,8 @@ class Handler(BaseHTTPRequestHandler):
                 self._api_get(parts[1:], query)
             elif parts[0] == "img":
                 self._api_img(query)
+            elif parts[0] == "audio":
+                self._api_audio(query)
             else:
                 self._err(404, "not found")
         except Exception as e:
@@ -2248,7 +2585,7 @@ class Handler(BaseHTTPRequestHandler):
     # ---- API GET ----
     def _api_get(self, parts, query):
         if not parts:
-            return self._err(404)
+            return self._err(404, "not found")
         head = parts[0]
         # 轻量端点不持锁
         if head == "health":
@@ -2306,6 +2643,8 @@ class Handler(BaseHTTPRequestHandler):
                                 v["progress"] = result["progress"]
                                 if result.get("url"):
                                     v["url"] = result["url"]
+                                if result.get("status") in ("completed", "succeeded", "done", "success") and not v.get("completed_at"):
+                                    v["completed_at"] = now()
                                 if result.get("error"):
                                     v["error"] = result["error"]
                             v["last_poll"] = now()
@@ -2319,7 +2658,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def _api_get_locked(self, parts, query):
         if not parts:
-            return self._err(404)
+            return self._err(404, "not found")
         head = parts[0]
 
         if head == "projects" and len(parts) == 1:
@@ -2347,7 +2686,7 @@ class Handler(BaseHTTPRequestHandler):
             items.sort(key=lambda r: (not r["due"], r["next_review"] or "9999-99-99"))
             return self._json(200, {"ok": True, "words": items, "total": len(items), "due": sum(1 for r in items if r["due"])})
 
-        return self._err(404)
+        return self._err(404, "not found")
 
     # ---- API POST ----
     def _save_scene_image(self, proj, scene, n, prompt_en, photo_idx=None, append=False, op="generate"):
@@ -2402,6 +2741,9 @@ class Handler(BaseHTTPRequestHandler):
         if kind in ("protagonist", "both"):
             if character:
                 full_prompt += ". " + character
+            color_lock = proj.get("color_lock") or ensure_color_lock(proj)
+            if color_lock:
+                full_prompt += " IMPORTANT color lock (the character outfit must follow exactly): " + color_lock + "."
         elif reuse_prompt:
             pass  # 重新生成：沿用上次描述，不做任何重组/改写（主体判定只用于选参考图和校验）
         else:
@@ -2458,7 +2800,10 @@ class Handler(BaseHTTPRequestHandler):
                     ref = cref["img_url"]  # 其他角色的幕：引用该角色参考图保持形象一致
         qc_ok, qc_issues = None, []
         url, fname, dest = None, None, None
+        deadline = time.time() + GEN_TIME_BUDGET
         for attempt in range(3):
+            if time.time() > deadline:
+                return "生图服务持续响应超时，请稍后重试"
             if attempt > 0 and qc_issues:
                 full_prompt = full_prompt + " Fix these defects: " + ", ".join(qc_issues[:3])
             url, err = generate_image(full_prompt, reference=ref)
@@ -2590,6 +2935,20 @@ class Handler(BaseHTTPRequestHandler):
         proj["updated_at"] = now()
         return None
 
+    def _merge_save(self, pid, mutate):
+        """生成类路由的合并提交：在 _MUTEX 内取最新项目，执行 mutate(fresh) 后保存。
+
+        生成已改为不持全局锁（项目级锁），若结束时整包覆盖保存，
+        会把生成期间并发产生的数据（如视频任务记录）冲掉。只回写本次变更的子树。
+        """
+        with _MUTEX:
+            fresh = get_project(pid)
+            if not fresh:
+                return
+            mutate(fresh)
+            fresh["updated_at"] = now()
+            save_project(fresh)
+
     def _api_post(self, parts):
         # 生图/生视频等长操作改用项目级锁（不持全局锁）：
         # 同一项目的生成请求串行，页面浏览与其他请求不再被堵死（白屏根因）。
@@ -2601,7 +2960,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def _api_post_locked(self, parts):
         if not parts:
-            return self._err(404)
+            return self._err(404, "not found")
         head = parts[0]
 
         if head == "projects" and len(parts) == 1:
@@ -2648,10 +3007,12 @@ class Handler(BaseHTTPRequestHandler):
             try:
                 story_en = generate_story_en(story)
                 if story_en:
-                    proj["story_en"] = story_en.get("story_en", "")
                     scene_map = story_en.get("scenes") or {}
                     for s in proj["scenes"]:
                         s["text_en"] = scene_map.get(s["n"], "")
+                    # 总台词 = 分幕台词拼接（保证完全一致，不采纳 LLM 另写的版本）
+                    proj["story_en"] = "\n\n".join(
+                        (s.get("text_en") or "").strip() for s in proj["scenes"] if (s.get("text_en") or "").strip())
             except Exception as e:
                 print(f"[story_en] error: {e}")
             # 第三步：最后一幕固定为主角带读重点词汇（不依赖LLM）
@@ -2724,7 +3085,15 @@ class Handler(BaseHTTPRequestHandler):
             err = self._save_scene_image(proj, scene, n, new_prompt, photo_idx=photo_idx, op="modify")
             if err:
                 return self._err(500, err)
-            save_project(proj)
+
+            def _m(fresh):
+                for s2 in fresh.get("scenes") or []:
+                    if s2.get("n") == n:
+                        for k in ("photos", "scene_subject", "img_url", "file", "prompt_en", "updated_at"):
+                            if k in scene:
+                                s2[k] = scene[k]
+                        break
+            self._merge_save(pid, _m)
             return self._json(200, {"ok": True, "scene": scene, "revised_prompt": new_prompt})
 
         if head == "projects" and len(parts) == 3 and parts[2] == "scenes":
@@ -2754,8 +3123,15 @@ class Handler(BaseHTTPRequestHandler):
             err = self._save_scene_image(proj, scene, n, prompt_en, photo_idx=photo_idx, append=append, op=op_kind)
             if err:
                 return self._err(500, err)
-            save_project(proj)
 
+            def _m(fresh):
+                for s2 in fresh.get("scenes") or []:
+                    if s2.get("n") == n:
+                        for k in ("photos", "scene_subject", "img_url", "file", "prompt_en", "updated_at"):
+                            if k in scene:
+                                s2[k] = scene[k]
+                        break
+            self._merge_save(pid, _m)
             return self._json(200, {"ok": True, "scene": scene})
 
         if head == "projects" and len(parts) == 3 and parts[2] == "character-ref":
@@ -2777,11 +3153,20 @@ class Handler(BaseHTTPRequestHandler):
             info_en = (body.get("en") or "").strip()
             migrate_character_ref(proj)
             refs = proj.setdefault("character_refs", {})
+            color_lock = ensure_color_lock(proj) if key == "protagonist" else ""
             if key == "protagonist":
                 character = ensure_character(proj)
                 if not character:
                     return self._err(500, "无法确定主角描述，请重试")
+                # 定妆描述先扩写成详细版（缺颜色的一并补上）——详细描述是引用一致性的基础
+                character, col_changed = ensure_character_detail(proj)
+                if col_changed:
+                    proj["character"] = character
+                    proj.pop("color_lock", None)  # 描述变了，颜色锁按新描述重新提取
                 sheet_base = CHARACTER_SHEET_TPL.format(character=character)
+                color_lock = ensure_color_lock(proj)
+                if color_lock:
+                    sheet_base += " IMPORTANT color lock (must follow exactly, do not change these colors): " + color_lock + "."
                 expect = {"kind": "protagonist", "desc": character, "other": "", "sheet": True}
             else:
                 sheet_base = other_sheet_prompt(info_en or key)
@@ -2794,17 +3179,24 @@ class Handler(BaseHTTPRequestHandler):
                 prompt_en = rewrite_prompt(cref.get("prompt_en") or sheet_base, instruction)
                 if not prompt_en:
                     return self._err(500, "提示词改写失败，请重试")
+                if color_lock:
+                    prompt_en += " IMPORTANT color lock (must follow exactly): " + color_lock + "."
             elif action == "regen":
-                prompt_en = cref.get("prompt_en") or sheet_base
+                # 重新生成 = 按当前定妆描述 + 颜色锁重建（不复用过期存档，否则颜色修正永远进不去）
+                prompt_en = sheet_base
             else:
                 prompt_en = (body.get("prompt_en") or "").strip() or sheet_base
             # —— 与场景照片同一套：生成 → 下载 → 缩略图 → 本地 VLM 校验（失败自动带修正重试 ≤3 次）——
             qc_ok, qc_issues = None, []
             url, fname, dest = None, None, None
+            work_prompt = prompt_en  # 重试修正只改工作副本，存档保持干净
+            deadline = time.time() + GEN_TIME_BUDGET
             for attempt in range(3):
+                if time.time() > deadline:
+                    return self._err(500, "生图服务持续响应超时，请稍后重试")
                 if attempt > 0 and qc_issues:
-                    prompt_en = prompt_en + " Fix these defects: " + ", ".join(qc_issues[:3])
-                url, err = generate_image(prompt_en, ratio="1:1")
+                    work_prompt = prompt_en + " Fix these defects: " + ", ".join(qc_issues[:3])
+                url, err = generate_image(work_prompt, ratio="1:1")
                 if err:
                     return self._err(500, f"生图失败: {err}")
                 img_dir = project_images_dir(proj["id"])
@@ -2845,8 +3237,15 @@ class Handler(BaseHTTPRequestHandler):
             refs[key] = {"file": fname, "img_url": url, "prompt_en": prompt_en,
                          "en": info_en or key,
                          "updated_at": now(), "qc_ok": qc_ok, "qc_issues": qc_issues}
-            proj["updated_at"] = now()
-            save_project(proj)
+
+            def _m(fresh):
+                fr = fresh.setdefault("character_refs", {})
+                fr[key] = refs[key]
+                if proj.get("character"):
+                    fresh["character"] = proj["character"]
+                if proj.get("color_lock"):
+                    fresh["color_lock"] = proj["color_lock"]
+            self._merge_save(pid, _m)
             return self._json(200, {"ok": True, "character_ref": refs[key], "character_refs": refs})
 
         if head == "projects" and len(parts) == 3 and parts[2] == "collect":
@@ -2961,6 +3360,27 @@ class Handler(BaseHTTPRequestHandler):
             with open(os.path.join(target, "英文汇总.txt"), "w", encoding="utf-8-sig") as f:
                 f.write(en_only + "\n")
 
+            # ⑤ 拼接配音 + 双语字幕（如有）
+            vo = proj.get("voiceover") or {}
+            if vo.get("file"):
+                src = os.path.join(project_audio_dir(pid), vo["file"])
+                if os.path.isfile(src):
+                    ext = os.path.splitext(vo["file"])[1] or ".mp3"
+                    try:
+                        shutil.copy2(src, os.path.join(target, "配音" + ext))
+                        stats["voice"] = 1
+                    except Exception as e:
+                        stats["errors"].append(f"配音: {e}")
+            sub = (proj.get("subtitles") or {}).get("file")
+            if sub:
+                src = os.path.join(project_audio_dir(pid), sub)
+                if os.path.isfile(src):
+                    try:
+                        shutil.copy2(src, os.path.join(target, "双语字幕.srt"))
+                        stats["subs"] = 1
+                    except Exception as e:
+                        stats["errors"].append(f"字幕: {e}")
+
             proj["collect_path"] = target
             proj["collect_at"] = now()
             proj["updated_at"] = now()
@@ -2982,6 +3402,233 @@ class Handler(BaseHTTPRequestHandler):
             proj["updated_at"] = now()
             save_project(proj)
             return self._json(200, {"ok": True, "file": fname})
+
+        if head == "projects" and len(parts) == 3 and parts[2] == "voiceover":
+            # 上传配音：支持二进制直传（推荐，走隧道不易超时）与 JSON base64 兼容
+            import base64
+            from urllib.parse import parse_qs, unquote
+            pid = parts[1]
+            qs = parse_qs(urlparse(self.path).query)
+            name = unquote((qs.get("name") or ["voiceover.mp3"])[0])
+            proj = get_project(pid)
+            if not proj:
+                return self._err(404, "项目不存在")
+            ctype = (self.headers.get("Content-Type") or "").lower()
+            if ctype.startswith("application/json"):
+                body = self._body_json() or {}
+                try:
+                    raw = base64.b64decode(str(body.get("data") or ""))
+                except Exception:
+                    return self._err(400, "音频数据解码失败")
+            else:
+                raw = self.rfile.read(int(self.headers.get("Content-Length", 0) or 0))
+            if len(raw) < 1000:
+                return self._err(400, "音频文件为空或没有收到数据")
+            if len(raw) > 120 * 1024 * 1024:
+                return self._err(400, "音频超过 120MB，请压缩后上传")
+            m = re.search(r"\.(mp3|wav|m4a|aac|ogg|flac)$", name.lower())
+            ext = ("." + m.group(1)) if m else ".mp3"
+            adir = project_audio_dir(pid)
+            fname = "voiceover_part_%d%s" % (int(time.time() * 1000), ext)
+            with open(os.path.join(adir, fname), "wb") as f:
+                f.write(raw)
+            duration = _ffprobe_duration(os.path.join(adir, fname))
+            parts_list = proj.setdefault("voiceover_files", [])
+            parts_list.append({"file": fname, "name": name, "duration": round(duration, 2), "size": len(raw)})
+
+            # 追加后自动拼接全部段落 → 合成一条完整配音
+            old_m = (proj.get("voiceover") or {}).get("file")
+            merged = "voiceover_merged_%d.mp3" % int(time.time() * 1000)
+            mpath = os.path.join(adir, merged)
+            ok_c, err_c = _concat_audio([os.path.join(adir, it["file"]) for it in parts_list], mpath)
+            if not ok_c:
+                parts_list.pop()  # 拼接失败不记录这一段
+                save_project(proj)
+                return self._err(500, "音频拼接失败：" + (err_c[:200] or "未知原因"))
+            mdur = _ffprobe_duration(mpath)
+            if old_m and old_m != merged and old_m.startswith("voiceover_merged"):
+                try:
+                    op = os.path.join(adir, old_m)
+                    if os.path.isfile(op):
+                        os.remove(op)
+                except OSError:
+                    pass
+            proj["voiceover"] = {"file": merged, "name": "拼接配音（%d 段）" % len(parts_list),
+                                 "duration": round(mdur, 2), "merged": True, "updated_at": now()}
+            proj["updated_at"] = now()
+            save_project(proj)
+            return self._json(200, {"ok": True, "file": merged, "duration": round(mdur, 2),
+                                    "parts": len(parts_list)})
+
+        if head == "projects" and len(parts) == 4 and parts[2] == "voiceover" and parts[3] == "clear":
+            # 清空全部配音分段（重新上传用）
+            pid = parts[1]
+            proj = get_project(pid)
+            if not proj:
+                return self._err(404, "项目不存在")
+            adir = project_audio_dir(pid)
+            removed = 0
+            for it in proj.pop("voiceover_files", []) or []:
+                f = it.get("file") if isinstance(it, dict) else None
+                if f:
+                    fp = os.path.join(adir, f)
+                    if os.path.isfile(fp):
+                        os.remove(fp)
+                        removed += 1
+            vo = proj.pop("voiceover", None)
+            if vo and vo.get("file", "").startswith("voiceover_merged"):
+                fp = os.path.join(adir, vo["file"])
+                if os.path.isfile(fp):
+                    os.remove(fp)
+            save_project(proj)
+            return self._json(200, {"ok": True, "removed": removed})
+
+        if head == "projects" and len(parts) == 3 and parts[2] == "subtitles":
+            # 依据配音时长 + 各幕台词占比，生成双语 SRT 字幕（英文+中文对照）
+            pid = parts[1]
+            body = self._body_json() or {}
+            proj = get_project(pid)
+            if not proj:
+                return self._err(404, "项目不存在")
+            vo = proj.get("voiceover") or {}
+            if not vo.get("file"):
+                return self._err(400, "请先上传配音音频")
+            # 时长以服务端记录/ffprobe 探测为准（不信任客户端数值，保证与合成音频一致）
+            total = float(vo.get("duration") or 0)
+            if not total:
+                total = _ffprobe_duration(os.path.join(project_audio_dir(pid), vo["file"]))
+            if total <= 3:
+                return self._err(400, "无法确定配音时长，请重新上传音频")
+            entries, prev = [], None
+            for s in proj.get("scenes") or []:
+                en = (s.get("text_en") or "").strip()
+                zh = (s.get("text") or "").strip()
+                if not en and not zh:
+                    continue
+                if en and en == prev:
+                    continue  # 相邻重复台词去重
+                prev = en or zh
+                entries.append((en, zh))
+            if not entries:
+                return self._err(400, "没有可用的台词，请先生成英语故事")
+
+            # 按句子结束标点（.!?。！？）整句拆分：一条字幕一个完整句子，不做句中再切
+            def _clean(x):
+                # 只剥句首的引号（开引号），句尾的闭合引号保留（如 'Fire truck, let's go!'）
+                return x.strip().lstrip("\"'“”‘’«»")
+
+            def _zh_len(s):
+                # 「字」按中文计：中文按汉字数；英文按折算汉字数（2 个英文字母 ≈ 1 个字）
+                cn = sum(1 for ch in s if "\u4e00" <= ch <= "\u9fff")
+                if cn:
+                    return cn
+                return (len(re.findall(r"[A-Za-z0-9]", s)) + 1) // 2
+
+            def _split_short(text):
+                if not text:
+                    return []
+                text = text.strip()
+                # 第一层：按句子结束标点切出完整句子（句尾引号保留）
+                parts = re.findall(
+                    r"[^.!?\u3002\uff01\uff1f]+[.!?\u3002\uff01\uff1f]+[\"'\u201c\u201d\u2018\u2019\u00ab\u00bb]*",
+                    text)
+                tail = text[len("".join(parts)):].strip()
+                if tail:
+                    parts.append(tail)
+                out = []
+                for p in parts:
+                    s = _clean(p)
+                    if not s:
+                        continue
+                    # 第二层：超过 10 个字（按中文折算）的完整句子，再按逗号/冒号/分号拆分；短句整句保留
+                    if _zh_len(s) > 10:
+                        frags = re.findall(
+                            r"[^,\uFF0C:\uFF1A;\uFF1B]+[,\uFF0C:\uFF1A;\uFF1B]+"
+                            r"[\"'\u201c\u201d\u2018\u2019\u00ab\u00bb]*",
+                            s)
+                        ft = s[len("".join(frags)):].strip()
+                        if ft:
+                            frags.append(ft)
+                        picked = [_clean(f) for f in frags if _clean(f)]
+                        if picked:
+                            out.extend(picked)
+                            continue
+                    out.append(s)
+                return out
+
+            def _pair_chunks(ens, zhs):
+                # 英文短句逐条成行；中文短句按位置比例挂载，每句中文只挂一次，
+                # 避免同一段台词在连续多条字幕里重复出现
+                if len(ens) == len(zhs):
+                    return list(zip(ens, zhs))
+                n, m = len(ens), len(zhs)
+                if m == 0:
+                    return [(e, "") for e in ens]
+                n_1 = max(1, n - 1)
+                used = set()
+                pairs = []
+                for i, e in enumerate(ens):
+                    j = round(min(i, n - 1) * (m - 1) / n_1)
+                    if j not in used:
+                        used.add(j)
+                        pairs.append((e, zhs[j]))
+                    else:
+                        pairs.append((e, ""))
+                return pairs
+
+            chunks = []
+            # —— 按英文短句出字幕：先切英文短句，再逐条翻译成中文（一一对应，不重复）——
+            en_groups = []
+            for en, zh in entries:
+                ens = _split_short(en)
+                if ens:
+                    en_groups.append(ens)
+            flat = [c for ens in en_groups for c in ens]
+            zh_trans = translate_chunks_to_zh(flat) if flat else None
+            if zh_trans and len(zh_trans) == len(flat):
+                chunks = list(zip(flat, zh_trans))
+            else:
+                # 翻译失败回退：按位置比例挂载原文中文（每句只挂一次）
+                for en, zh in entries:
+                    ens = _split_short(en)
+                    zhs = _split_short(zh) if zh else []
+                    chunks.extend(_pair_chunks(ens, zhs))
+            if not chunks:
+                return self._err(400, "没有可用的台词，请先生成英语故事")
+            weights = [max(6, len(en or zh)) for en, zh in chunks]
+            total_w = float(sum(weights))
+
+            def ts(sec):
+                ms = int(round(sec * 1000))
+                h, ms2 = divmod(ms, 3600000)
+                mnt, ms2 = divmod(ms2, 60000)
+                sec2, ms3 = divmod(ms2, 1000)
+                return "%02d:%02d:%02d,%03d" % (h, mnt, sec2, ms3)
+
+            cur, srt, idx = 0.0, [], 1
+            for (en, zh), wt in zip(chunks, weights):
+                dur = total * wt / total_w
+                # 英文行在上、中文行在下；两行相同（如带读幕）时只显示一行
+                body = en if zh == en else "%s\n%s" % (en, zh)
+                srt.append("%d\n%s --> %s\n%s\n" % (idx, ts(cur), ts(min(cur + dur, total)), body))
+                idx += 1
+                cur += dur
+            content = "\ufeff" + "\n".join(srt)
+            fname = "subtitles_%d.srt" % int(time.time())
+            with open(os.path.join(project_audio_dir(pid), fname), "w", encoding="utf-8") as f:
+                f.write(content)
+            old_s = (proj.get("subtitles") or {}).get("file")
+            if old_s and old_s != fname:
+                try:
+                    osp = os.path.join(project_audio_dir(pid), old_s)
+                    if os.path.isfile(osp):
+                        os.remove(osp)
+                except OSError:
+                    pass
+            proj["subtitles"] = {"file": fname, "lines": len(chunks), "duration": round(total, 2),
+                                 "updated_at": now()}
+            save_project(proj)
+            return self._json(200, {"ok": True, "file": fname, "lines": len(chunks)})
 
         if head == "projects" and len(parts) == 4 and parts[2] == "scenes" and parts[3] == "remove-photo":
             # 删除某幕的一张照片（记录 + 本地文件）；已生成的视频不受影响
@@ -3176,6 +3823,7 @@ class Handler(BaseHTTPRequestHandler):
 
         if head == "projects" and len(parts) == 4 and parts[2] == "videos" and parts[3] == "batch":
             pid = parts[1]
+            body = self._body_json() or {}
             proj = get_project(pid)
             if not proj:
                 return self._err(404, "项目不存在")
@@ -3212,21 +3860,39 @@ class Handler(BaseHTTPRequestHandler):
                 frames = seconds_to_frames(sv)
             for i in missing:
                 c = i + 1
-                # 只清掉该幕失败/取消的旧记录；已完成视频全部保留，供挑选
+                # 每幕只保留一个视频：该幕旧记录一并清掉，新生成直接替换
                 proj["videos"] = [v for v in proj.get("videos") or []
-                                  if v.get("center") != c
-                                  or v.get("status") not in ("failed", "error", "canceled")]
+                                  if v.get("center") != c]
                 idxs = parse_photo_idxs(pics.get(str(i)) or pics.get(str(c)))
-                img_urls = pick_photo_urls(scenes[i], idxs if idxs is not None else [0])
+                if idxs is None:
+                    # 缺省按照片顺序取首尾帧：1 张=单图动态化，2 张以上=第 1 张+最后 1 张
+                    ps = scene_photos(scenes[i])
+                    idxs = [0, len(ps) - 1] if len(ps) >= 2 else [0]
+                scenes[i]["video_picks"] = idxs  # 记录选用顺序，弹窗下次预选
+                img_urls = pick_photo_urls(scenes[i], idxs)
                 if not img_urls:
                     img_urls = pick_photo_urls(scenes[i], [0])
+                # 首尾帧模式：两张图各自画面描述交给 AI 生成"自然过渡"提示词（无关键词也能描述过渡）
+                batch_kw = (prompts.get(str(i)) or prompts.get(str(c)) or "").strip()
+                phs2 = scene_photos(scenes[i])
+                frames_desc = None
+                if len(idxs) == 2:
+                    da = (phs2[idxs[0]].get("prompt_en") or "") if idxs[0] < len(phs2) else ""
+                    db = (phs2[idxs[1]].get("prompt_en") or "") if idxs[1] < len(phs2) else ""
+                    if da and db:
+                        frames_desc = (da, db)
+                # 每幕统一走融合：单图=台词+对话口型；双图=首尾帧过渡；用户关键词优先融入
+                rec_prompt = video_fuse_prompt(batch_kw,
+                                               scenes[i].get("text_en"), scenes[i].get("text"),
+                                               base=VIDEO_PROMPT_TPL, frames=frames_desc,
+                                               dialogue_line=extract_dialogue(scenes[i].get("text")))
                 proj.setdefault("videos", []).append({
                     "task": None,
                     "created_at": now(),
                     "scene_idxs": [i],
                     "center": c,
                     "img_urls": img_urls,
-                    "prompt": (prompts.get(str(i)) or prompts.get(str(c)) or "").strip(),
+                    "prompt": rec_prompt,
                     "seconds": sv,
                     "num_frames": frames,
                     "frame_rate": VIDEO_BATCH_FPS,
@@ -3239,7 +3905,7 @@ class Handler(BaseHTTPRequestHandler):
                 })
             proj["updated_at"] = now()
             save_project(proj)
-            threading.Thread(target=video_batch_worker, args=(pid,), daemon=True).start()
+            _start_worker(pid)
             return self._ok({"queued": len(missing)})
 
         if head == "projects" and len(parts) == 4 and parts[2] == "videos" and parts[3] == "regen":
@@ -3265,16 +3931,34 @@ class Handler(BaseHTTPRequestHandler):
                 seconds_val = 7
             frames = seconds_to_frames(seconds_val)
             idxs = parse_photo_idxs(body.get("photo_idxs"))
-            img_urls = pick_photo_urls(scenes[i], idxs if idxs is not None else [0])
+            if idxs is None:
+                ps = scene_photos(scenes[i])
+                idxs = [0, len(ps) - 1] if len(ps) >= 2 else [0]
+            scenes[i]["video_picks"] = idxs  # 记录选用顺序，弹窗下次预选
+            img_urls = pick_photo_urls(scenes[i], idxs)
             if not img_urls:
                 img_urls = pick_photo_urls(scenes[i], [0])
+            # 首尾帧模式：把两张图各自的画面描述交给 AI 生成"自然过渡"的提示词
+            frames = None
+            if len(idxs) == 2:
+                phs = scene_photos(scenes[i])
+                da = (phs[idxs[0]].get("prompt_en") or "") if idxs[0] < len(phs) else ""
+                db = (phs[idxs[1]].get("prompt_en") or "") if idxs[1] < len(phs) else ""
+                if da and db:
+                    frames = (da, db)
+            fused = video_fuse_prompt((body.get("prompt") or "").strip(),
+                                      scenes[i].get("text_en"), scenes[i].get("text"),
+                                      base=VIDEO_PROMPT_TPL, frames=frames,
+                                      dialogue_line=extract_dialogue(scenes[i].get("text")))
+            # 替换模式：清掉该幕全部旧版本（每幕只保留一个视频，重新生成直接替换）
+            videos[:] = [v for v in videos if v.get("center") != n]
             videos.append({
                 "task": None,
                 "created_at": now(),
                 "scene_idxs": [i],
                 "center": n,
                 "img_urls": img_urls,
-                "prompt": (body.get("prompt") or "").strip(),
+                "prompt": fused,
                 "seconds": seconds_val,
                 "num_frames": frames,
                 "frame_rate": VIDEO_BATCH_FPS,
@@ -3282,12 +3966,11 @@ class Handler(BaseHTTPRequestHandler):
                 "progress": 0,
                 "url": None,
                 "error": None,
-                "confirmed": False,
                 "last_poll": now(),
             })
             proj["updated_at"] = now()
             save_project(proj)
-            threading.Thread(target=video_batch_worker, args=(pid,), daemon=True).start()
+            _start_worker(pid)
             return self._ok({"queued": 1})
 
         if head == "projects" and len(parts) == 4 and parts[2] == "videos" and parts[3] == "replace":
@@ -3316,20 +3999,36 @@ class Handler(BaseHTTPRequestHandler):
             rec["url"] = None
             rec["error"] = None
             rec.pop("confirmed", None)
-            rec["prompt"] = (body.get("prompt") or "").strip()
-            rec["seconds"] = seconds_val
-            rec["num_frames"] = frames
             s = proj["scenes"][rec.get("center", 1) - 1] if proj.get("scenes") else None
             idxs = parse_photo_idxs(body.get("photo_idxs"))
+            phs = scene_photos(s) if s is not None else []
             if s is not None:
-                img_urls = pick_photo_urls(s, idxs if idxs is not None else [0])
+                if idxs is None:
+                    idxs = [0, len(phs) - 1] if len(phs) >= 2 else [0]
+                s["video_picks"] = idxs  # 记录选用顺序，弹窗下次预选
+            frames_desc = None
+            if s is not None and len(idxs or []) == 2:
+                da = (phs[idxs[0]].get("prompt_en") or "") if idxs[0] < len(phs) else ""
+                db = (phs[idxs[1]].get("prompt_en") or "") if idxs[1] < len(phs) else ""
+                if da and db:
+                    frames_desc = (da, db)
+            rec["prompt"] = video_fuse_prompt((body.get("prompt") or "").strip(),
+                                              (s or {}).get("text_en") if s else "",
+                                              (s or {}).get("text") if s else "",
+                                              base=rec.get("prompt") or VIDEO_PROMPT_TPL,
+                                              frames=frames_desc,
+                                              dialogue_line=extract_dialogue((s or {}).get("text")))
+            rec["seconds"] = seconds_val
+            rec["num_frames"] = frames
+            if s is not None:
+                img_urls = pick_photo_urls(s, idxs)
                 if img_urls:
                     rec["img_urls"] = img_urls
             rec["frame_rate"] = VIDEO_BATCH_FPS
             rec["last_poll"] = now()
             proj["updated_at"] = now()
             save_project(proj)
-            threading.Thread(target=video_batch_worker, args=(pid,), daemon=True).start()
+            _start_worker(pid)
             return self._ok({"queued": 1})
 
         if head == "projects" and len(parts) == 4 and parts[2] == "videos" and parts[3] == "remove":
@@ -3345,36 +4044,12 @@ class Handler(BaseHTTPRequestHandler):
             videos = proj.get("videos") or []
             rec = next((v for v in videos if v.get("task") == task), None)
             if not rec:
-                return self._err(404, "找不到该视频记录")
+                # 记录已不存在（重复点击/多标签页/后台已替换）→ 删除目标已达成，幂等返回成功
+                return self._ok({"ok": True, "already_gone": True})
             proj["videos"] = [v for v in videos if v.get("task") != task]
             proj["updated_at"] = now()
             save_project(proj)
             return self._ok({"ok": True})
-
-        if head == "projects" and len(parts) == 4 and parts[2] == "videos" and parts[3] == "confirm":
-            # 选用/取消某一版本：同一幕互斥，选中后在视频边框显示确认标识
-            pid = parts[1]
-            body = self._body_json() or {}
-            proj = get_project(pid)
-            if not proj:
-                return self._err(404, "项目不存在")
-            task = (body or {}).get("task")
-            if not task:
-                return self._err(400, "缺少视频任务 ID")
-            videos = proj.get("videos") or []
-            target = next((v for v in videos if v.get("task") == task), None)
-            if not target:
-                return self._err(404, "找不到该视频记录")
-            if target.get("confirmed"):
-                target["confirmed"] = False
-            else:
-                for v in videos:
-                    if v.get("center") == target.get("center"):
-                        v["confirmed"] = False
-                target["confirmed"] = True
-            proj["updated_at"] = now()
-            save_project(proj)
-            return self._ok({"confirmed": bool(target.get("confirmed"))})
 
         if head == "projects" and len(parts) == 4 and parts[2] == "videos" and parts[3] == "reset":
             # 重置视频：清空所有视频记录，回到「图片确认 → 生成视频」阶段
@@ -3429,7 +4104,7 @@ class Handler(BaseHTTPRequestHandler):
             proj.setdefault("videos", []).append(video_rec)
             proj["updated_at"] = now()
             save_project(proj)
-            threading.Thread(target=video_batch_worker, args=(pid,), daemon=True).start()
+            _start_worker(pid)
 
             return self._json(200, {"ok": True, "queued": 1})
 
@@ -3473,10 +4148,12 @@ class Handler(BaseHTTPRequestHandler):
                     err = self._save_word_image(proj, i)
                 if err:
                     return self._err(500, err)
-            save_project(proj)
+            def _m(fresh):
+                fresh["word_cards"] = proj.get("word_cards") or fresh.get("word_cards")
+            self._merge_save(pid, _m)
             return self._json(200, {"ok": True, "generated": len(todo), "word_cards": proj.get("word_cards", [])})
 
-        return self._err(404)
+        return self._err(404, "not found")
 
     # ---- API DELETE ----
     def _api_delete(self, parts, query):
@@ -3485,7 +4162,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def _api_delete_locked(self, parts, query):
         if not parts:
-            return self._err(404)
+            return self._err(404, "not found")
         if parts[0] == "projects" and len(parts) >= 2:
             pid = parts[1]
             proj = get_project(pid)
@@ -3527,7 +4204,33 @@ class Handler(BaseHTTPRequestHandler):
                 import shutil
                 shutil.rmtree(img_dir)
             return self._ok({"deleted": pid})
-        return self._err(404)
+        return self._err(404, "not found")
+
+    # ---- 音频/字幕 serving ----
+    def _api_audio(self, query):
+        if not self._authed():
+            return self._err(401, "需要访问口令")
+        pid = query.get("project", "")
+        file = query.get("file", "")
+        if not pid or not file:
+            return self._err(400, "project and file required")
+        adir = project_audio_dir(pid)
+        p = safe_join(adir, file)
+        if not p or not os.path.isfile(p):
+            return self._err(404, "not found")
+        ext = file.lower().rsplit(".", 1)[-1]
+        ctype = {"mp3": "audio/mpeg", "wav": "audio/wav", "m4a": "audio/mp4", "aac": "audio/aac",
+                 "ogg": "audio/ogg", "flac": "audio/flac", "srt": "text/plain; charset=utf-8",
+                 }.get(ext, "application/octet-stream")
+        data = open(p, "rb").read()
+        self.send_response(200)
+        self.send_header("Content-Type", ctype)
+        if query.get("download") == "1":
+            safe_name = file.replace('"', "")
+            self.send_header("Content-Disposition", 'attachment; filename="%s"' % safe_name)
+        self.send_header("Content-Length", str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
 
     # ---- IMG serving ----
     def _api_img(self, query):
@@ -3537,7 +4240,7 @@ class Handler(BaseHTTPRequestHandler):
             return self._err(400, "project and file required")
         img_dir = safe_join(IMAGES_DIR, pid)
         if not img_dir:
-            return self._err(404)
+            return self._err(404, "not found")
         p = safe_join(img_dir, file)
         if not p or not os.path.isfile(p):
             return self._err(404, "not found")
@@ -3565,6 +4268,13 @@ def main():
         print(f"📚 单词库已同步")
     except Exception as e:
         print(f"[wordbank] 同步失败: {e}")
+    # [诊断] 每 3 分钟自动转储所有线程堆栈（定位 worker 卡点）
+    try:
+        import faulthandler
+        f_st = open(os.path.join(DATA_DIR, "stacks.log"), "w")
+        faulthandler.dump_traceback_later(180, repeat=True, file=f_st)
+    except Exception:
+        pass
     # 恢复中断的批量视频任务（重启前未提交完的 queued 记录）
     try:
         for fn in os.listdir(DATA_DIR):
@@ -3584,10 +4294,13 @@ def main():
                 if changed:
                     save_project(d)
             if any(v.get("status") == "queued" and not v.get("task") for v in videos):
-                threading.Thread(target=video_batch_worker, args=(d["id"],), daemon=True).start()
+                _start_worker(d["id"])
                 print(f"  ↻ 恢复视频任务: {d.get('title', d['id'])}")
     except Exception as e:
         print(f"[video resume] 恢复失败: {e}")
+
+    # 后台轮询线程：页面关闭时也持续推进视频任务状态
+    threading.Thread(target=_video_poll_loop, daemon=True).start()
 
     Handler.TOKEN = args.token
     addr = ("0.0.0.0", args.port)

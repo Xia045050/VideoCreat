@@ -25,6 +25,7 @@ PROMPT_TPL = """你是儿童绘本图片质检员。仔细看这张图片，逐�
  "deformity_ok": 布尔。无畸形（脸/五官/肢体不扭曲、头身比不夸张），正常填 true,
  "outfit_ok": 布尔。{outfit_rule} 正常填 true,
  "helmet_color": 主角头上头盔/帽子的颜色（只填英文颜色词如 red/blue；没戴填 none）,
+ "mouth_state": 主角嘴巴状态："closed_smile"（闭合微笑）或 "open"（张开）,
  "clothes_color": 主角身上衣服/制服的颜色（只填英文颜色词，可多个如 red blue；看不清填 none），
  "subject_size": 字符串。主体在画面里的大小："too_big"（大到撑满画面、占据大半画面、贴得太近）或 "too_small"（小到看不清）或 "normal",
  "issues": ["有问题的中文描述，最多3条；全部通过时空数组"]}}
@@ -140,6 +141,10 @@ def main():
             issues.append("有畸形（脸/五官/肢体扭曲、头身比夸张）")
         if outfit_rule and not _to_bool(data.get("outfit_ok")):
             issues.append("主角服饰/头盔颜色与角色设定不一致：%s" % desc)
+        if expect.get("sheet"):
+            ms = str(data.get("mouth_state") or "").lower()
+            if "open" in ms or ("closed" not in ms and "smile" not in ms):
+                issues.append("参考图主角嘴巴张开（需要闭合微笑）: the character mouth must be fully CLOSED with a gentle closed-mouth smile, no open mouth, no teeth")
         if outfit_rule and desc:
             expected = set(c for c in re.findall(r"red|yellow|blue|orange|green|white|black|pink|purple|brown|gray|grey", desc.lower()))
             helmet_rep = str(data.get("helmet_color") or "").strip().lower()

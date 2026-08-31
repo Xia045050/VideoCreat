@@ -170,6 +170,8 @@ main { max-width: 1060px; margin: 0 auto; padding: 14px; padding-bottom: 90px; }
 /* 视频区 */
 .video-box { background: #fff; border-radius: 16px; padding: 14px; box-shadow: 0 2px 10px rgba(140,90,40,.06); margin-bottom: 12px; }
 .video-box video { width: 100%; aspect-ratio: 16/9; border-radius: 10px; background: #000; }
+/* 刚完成视频的绿色提示框 */
+.fresh-frame { outline: 3px solid #4caf50; outline-offset: 2px; }
 /* 视频卡片两列网格：与图片尺寸一致 */
 .video-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .video-cards .video-box { margin-bottom: 0; }

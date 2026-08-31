@@ -11,6 +11,36 @@ let queuedOps = [];           // 待生成的图片操作队列：{type:'regen'|
 let busyWords = new Set();    // 正在生图的单词序号
 let busyCreFs = new Set();    // 正在生成/重新生成角色参考图的角色 key
 let busyCollect = false;      // 正在一键收集素材
+const pendingVideoClicks = new Set();  // 刚提交的视频修改/重生成（等轮询状态接管）
+const freshDoneVideos = new Set();     // 刚完成、用户还没点击过的视频（绿框标识）
+let pageLoadMs = Date.now();           // 本次页面加载时间（用于判断"新完成"）
+function seenKey(pid) { return 'vseen_' + pid; }
+window.__pageLoadMs = Date.now();
+function markVideoSeen(task) {
+  if (!task || !state.project) return;
+  try {
+    const s = loadSeen(state.project.id);
+    s.add(task);
+    saveSeen(state.project.id, s);
+  } catch (e) { /* ignore */ }
+}
+function loadSeen(pid) {
+  try { return new Set(JSON.parse(localStorage.getItem(seenKey(pid)) || '[]')); }
+  catch (e) { return new Set(); }
+}
+function saveSeen(pid, set) { localStorage.setItem(seenKey(pid), JSON.stringify(Array.from(set))); }
+// 直接清除某个视频卡的"刚完成"绿框/角标（不重渲染，避免打断正在播放的视频）
+function clearVideoFresh(box) {
+  if (!box) return;
+  box.querySelectorAll('.fresh-badge').forEach(b => b.remove());
+  box.querySelectorAll('.fresh-frame').forEach(d => d.classList.remove('fresh-frame'));
+}
+let voiceFiles = [];                   // 待上传的配音文件（多选，按顺序拼接）
+let busyVoice = false;                 // 配音上传/字幕生成中
+function saveQueue() {
+  // 待生成队列按项目持久化（刷新页面不丢）
+  if (state.project) localStorage.setItem('ess_queue_' + state.project.id, JSON.stringify(queuedOps));
+}
 let queueRunning = false;     // 待生成列表执行中（等待项显示"等待生成中…"）
 let busyPdf = false;          // 正在生成故事 PDF
 let bankMap = {};             // 单词库: en_lower -> 复习记录
@@ -80,6 +110,8 @@ function route() {
   busyCollect = false;
   busyPdf = false;
   queueRunning = false;
+  busyVoice = false;
+  voiceFiles = [];
   const h = location.hash || '#/';
   if (h.startsWith('#/p/')) return renderProject(h.slice(4));
   if (h.startsWith('#/bank')) return renderBank();
@@ -260,6 +292,17 @@ async function renderProject(id) {
       for (const w of bank.words) bankMap[String(w.en).toLowerCase()] = w;
     }
     state.project = d.project;
+    try {
+      const saved = JSON.parse(localStorage.getItem('ess_queue_' + id) || '[]');
+      queuedOps = Array.isArray(saved) ? saved.filter(op => op && op.n && ['regen', 'modify', 'add'].includes(op.type)) : [];
+    } catch (e) { queuedOps = []; }
+    // 刷新/意外退出时若队列正在执行 → 自动续跑（只恢复"执行中"的队列，未发送的不自动跑）
+    const wasRunning = localStorage.getItem('ess_qrun_' + id) === '1';
+    if (wasRunning && queuedOps.length) {
+      localStorage.removeItem('ess_qrun_' + id);
+      toast('检测到未完成的生成队列，自动继续 ⏳');
+      setTimeout(() => { if (queuedOps.length && !queueRunning) runQueuedOps(); }, 1200);
+    }
     setTitle(d.project.title || d.project.theme);
     renderProjectView();
     startPolling(id);
@@ -271,6 +314,7 @@ async function renderProject(id) {
 function renderProjectView() {
   const p = state.project;
   if (!p) return;
+  saveQueue();
   const v = $('#view');
 
   let html = '';
@@ -547,19 +591,29 @@ function renderProjectView() {
     });
   }
   for (const el of v.querySelectorAll('[data-vdel]')) {
-    el.addEventListener('click', () => confirmDeleteVideo(el.dataset.vdel));
+    el.addEventListener('click', () => { markVideoSeen(el.dataset.vdel); confirmDeleteVideo(el.dataset.vdel); });
   }
   for (const el of v.querySelectorAll('[data-vretry]')) {
-    el.addEventListener('click', () => retryVideo(el.dataset.vretry));
+    el.addEventListener('click', () => { markVideoSeen(el.dataset.vretry); retryVideo(el.dataset.vretry); });
   }
   for (const el of v.querySelectorAll('[data-vregen]')) {
-    el.addEventListener('click', () => regenVideo(parseInt(el.dataset.vregen, 10)));
-  }
-  for (const el of v.querySelectorAll('[data-vconfirm]')) {
-    el.addEventListener('click', () => toggleConfirmVideo(el.dataset.vconfirm));
+    el.addEventListener('click', () => { markVideoSeen('c' + el.dataset.vregen); regenVideo(parseInt(el.dataset.vregen, 10)); });
   }
   for (const el of v.querySelectorAll('[data-vedit]')) {
-    el.addEventListener('click', () => openVideoEditModal(el.dataset.vedit, el.dataset.vmode));
+    el.addEventListener('click', () => { markVideoSeen(el.dataset.vedit); openVideoEditModal(el.dataset.vedit, el.dataset.vmode); });
+  }
+  // 点击查看/播放刚完成的视频 → 消除「🆕 刚完成」标记（不重渲染，不打断播放）
+  for (const el of v.querySelectorAll('.video-box video')) {
+    const box = el.closest('.video-box');
+    const task = box && box.dataset.task;
+    if (!task) continue;
+    const markSeen = () => {
+      markVideoSeen(task);
+      freshDoneVideos.delete(task);
+      clearVideoFresh(box);
+    };
+    el.addEventListener('click', markSeen);
+    el.addEventListener('play', markSeen);
   }
   const vbb = $('#video-batch-btn');
   if (vbb) vbb.addEventListener('click', openVideoBatchModal);
@@ -567,6 +621,14 @@ function renderProjectView() {
   if (cb) cb.addEventListener('click', openCollectModal);
   const pb = $('#pdf-btn');
   if (pb) pb.addEventListener('click', genStoryPdf);
+  const vf = $('#voice-file');
+  if (vf) vf.addEventListener('change', () => { voiceFiles = Array.from(vf.files || []); });
+  const vub = $('#voice-upload-btn');
+  if (vub) vub.addEventListener('click', uploadVoiceover);
+  const vcb = $('#voice-clear-btn');
+  if (vcb) vcb.addEventListener('click', clearVoiceover);
+  const sb = $('#srt-btn');
+  if (sb) sb.addEventListener('click', genSubtitles);
   const cib = $('#confirm-images-btn');
   if (cib) cib.addEventListener('click', async () => {
     try {
@@ -581,7 +643,7 @@ function renderProjectView() {
   const vr = $('#video-reset-btn');
   if (vr) vr.addEventListener('click', () => {
     modal(`<h3>↩️ 重置视频</h3>
-      <p>将删除本项目的全部视频记录（已生成的多版本也会清空），回到「确认图片 → 生成视频」这一步。图片和故事不受影响。</p>
+      <p>将删除本项目的全部视频记录，回到「确认图片 → 生成视频」这一步。图片和故事不受影响。</p>
       <div class="modal-actions"><button class="btn ghost" id="m-cancel">取消</button>
       <button class="btn danger" id="m-ok">确定重置</button></div>`);
     $('#m-cancel').addEventListener('click', closeModal);
@@ -632,7 +694,22 @@ function renderVideosHTML(p) {
     return !videos.filter(v => v.center === s.n).some(isDoneV);
   });
 
-  let html = '<div class="section"><div class="section-title"><span>🎬 生成视频<span style="font-weight:400;font-size:12px;color:#9a8a7d;margin-left:6px">每幕可重新生成多个版本 · 点「⭐ 选用此版」在边框上做确认标记</span></span><button class="btn ghost sm" id="video-reset-btn">↩️ 重置</button></div>';
+  let html = '<div class="section"><div class="section-title"><span>🎬 生成视频<span style="font-weight:400;font-size:12px;color:#9a8a7d;margin-left:6px">每幕只保留一个视频 · 重新生成会直接替换</span></span><button class="btn ghost sm" id="video-reset-btn">↩️ 重置</button></div>';
+  if (videos.length) {
+    const cnt = { done: 0, gen: 0, queue: 0, fail: 0 };
+    for (const v of videos) {
+      if (v.url && ['completed', 'succeeded', 'done', 'success'].includes(v.status)) cnt.done++;
+      else if (v.task === null && v.status === 'queued') cnt.queue++;
+      else if (['failed', 'error', 'canceled'].includes(v.status) || (v.error && !(v.url && ['completed','succeeded','done','success'].includes(v.status)))) cnt.fail++;
+      else cnt.gen++;
+    }
+    html += `<div class="opt-row" style="margin:0 0 10px;gap:10px;flex-wrap:wrap">
+      <span class="tag" style="background:rgba(76,175,80,.15);color:#2e7d32">✅ 已完成 ${cnt.done}</span>
+      <span class="tag" style="background:rgba(255,107,53,.15);color:#d9531e">🎬 生成中 ${cnt.gen}</span>
+      <span class="tag" style="background:#eee;color:#666">⏳ 排队 ${cnt.queue}</span>
+      ${cnt.fail ? `<span class="tag" style="background:#fdecec;color:#d9534f">❌ 失败 ${cnt.fail}</span>` : ''}
+    </div>`;
+  }
   html += '<div class="video-box">';
 
   if (!allScenes) {
@@ -644,7 +721,7 @@ function renderVideosHTML(p) {
     html += `<p class="muted" style="font-size:12px;margin:8px 0 0">请先完成全部 ${scenes.length} 幕的开始+结束两张图片，确认无误后再生成视频</p>`;
   } else if (allDone) {
     // 全部视频已完成
-    html += '<p class="muted" style="font-size:12px;margin:0">✅ 全部场景视频已生成，可在下方重新生成任一幕的更多版本</p>';
+    html += '<p class="muted" style="font-size:12px;margin:0">✅ 全部场景视频已生成，可在下方重新生成任一幕的视频</p>';
   } else if (!confirmedImages) {
     // 图片已全部生成，等待用户确认
     html += '<button class="btn primary block" id="confirm-images-btn">✅ 我已确认所有图片，下一步</button>';
@@ -663,7 +740,25 @@ function renderVideosHTML(p) {
   html += `<div class="opt-row" style="margin:12px 0 0;padding-top:10px;border-top:1px dashed #eadfd3">
     <button class="btn sm" id="pdf-btn" ${busyPdf ? 'disabled' : ''}>${busyPdf ? '⏳ 生成中…' : '📄 生成故事PDF'}</button>
     <button class="btn sm" id="collect-btn" ${busyCollect ? 'disabled' : ''}>${busyCollect ? '⏳ 收集中…' : '📦 一键收集素材'}</button>
-    <span class="muted" style="font-size:12px">PDF：A4 标题 + 英文（重点词高亮）+ 重点词卡 + 插图 · 收集：素材整理到文件夹</span>
+    <span class="muted" style="font-size:12px">收集：视频/图片/单词卡/台词 + 配音MP3 + 双语字幕 · PDF：A4 绘本</span>
+  </div>
+  <div class="video-box" style="margin-top:12px">
+    <div class="label" style="margin:0 0 8px">🎤 配音与双语字幕</div>
+    <div class="opt-row" style="margin:0 0 8px">
+      <input type="file" id="voice-file" accept="audio/*" multiple style="font-size:12px;max-width:280px">
+      <button class="btn sm" id="voice-upload-btn" ${busyVoice ? 'disabled' : ''}>${busyVoice ? '⏳ 上传拼接中…' : '⬆️ 上传配音（可多选，自动按顺序拼接）'}</button>
+      ${(p.voiceover_files || []).length ? `<button class="btn sm ghost danger" id="voice-clear-btn" ${busyVoice ? 'disabled' : ''}>🗑 清空重传</button>` : ''}
+    </div>
+    ${(p.voiceover_files || []).length ? `<div class="muted" style="font-size:12px;margin:0 0 8px">已上传分段（按顺序拼接）：${(p.voiceover_files || []).map((it, k) => `${k + 1}.${esc(it.name || it.file)}${it.duration ? '（' + Math.round(it.duration) + 's）' : ''}`).join('、')}</div>` : ''}
+    ${p.voiceover ? `<div style="margin:0 0 10px">
+      <audio controls src="/audio?project=${encodeURIComponent(p.id)}&file=${encodeURIComponent(p.voiceover.file)}${TOKEN ? '&token=' + encodeURIComponent(TOKEN) : ''}" style="width:100%;max-width:560px;height:36px"></audio>
+      <div class="muted" style="font-size:12px;margin-top:2px">${esc(p.voiceover.name || p.voiceover.file)} · 时长约 ${Math.round(p.voiceover.duration || 0)} 秒（${esc(p.voiceover.updated_at)}）</div>
+    </div>` : '<p class="muted" style="font-size:12px;margin:0 0 8px">还没有上传配音。上传后可按台词生成双语字幕。</p>'}
+    <div class="opt-row" style="margin:0">
+      <button class="btn sm primary" id="srt-btn" ${busyVoice || !(p.voiceover && p.voiceover.file) ? 'disabled' : ''}>📝 生成双语字幕(SRT)</button>
+      ${p.subtitles ? `<a class="btn sm ghost" href="/audio?project=${encodeURIComponent(p.id)}&file=${encodeURIComponent(p.subtitles.file)}&download=1${TOKEN ? '&token=' + encodeURIComponent(TOKEN) : ''}">⬇️ 下载 ${esc(p.subtitles.file)}</a>` : ''}
+    </div>
+    <p class="muted" style="font-size:12px;margin:6px 0 0">字幕按各幕台词长度在配音时长内分配时间轴（英文+中文对照 SRT），可直接导入剪映等剪辑软件</p>
   </div>`;
   if (p.collect_path) {
     html += `<p class="muted" style="font-size:12px;margin:8px 0 0">📁 上次收集到：<span style="color:#8a6d50">${esc(p.collect_path)}</span>${p.collect_at ? '（' + esc(p.collect_at) + '）' : ''}</p>`;
@@ -671,28 +766,36 @@ function renderVideosHTML(p) {
 
   html += '</div>';
 
-  // 每幕视频分组：多版本全部保留，可重新生成、可标记选用
-  if (videos.length) {
-    const groups = new Map();
-    for (const v of videos) {
-      const key = v.center || 0; // 0 = 无归属记录（旧版衔接等）
-      if (!groups.has(key)) groups.set(key, []);
-      groups.get(key).push(v);
-    }
+  // 每幕视频分组：每幕只保留一个视频；某幕删光后仍保留位置，可随时重新生成
+  const groups = new Map();
+  for (const v of videos) {
+    const key = v.center || 0; // 0 = 无归属记录（旧版衔接等）
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(v);
+  }
+  const slotScenes = scenes.filter(s => pickedReady(s)); // 有照片的幕才有视频位
+  if (slotScenes.length || videos.length) {
     html += '<div style="margin-top:14px">';
-    for (const [key, recs] of groups) {
-      const s = scenes.find(x => x.n === key);
-      if (!s || !s.img_url) continue; // 无归属/无图记录放到末尾统一展示
+    for (const s of slotScenes) {
+      const recs = groups.get(s.n) || [];
       const sceneActive = recs.some(v => {
         if (v.status === 'queued') return true;
         if (!v.task) return false;
         return !['completed', 'succeeded', 'done', 'success', 'failed', 'error', 'canceled'].includes(v.status);
       });
       html += `<div class="video-group"><div class="group-head">
-        <div class="t">第${key}幕 · ${recs.length} 个版本</div>
-        <button class="btn ghost sm" data-vregen="${key}" ${sceneActive ? 'disabled' : ''}>✨ 新生成此幕</button>
+        <div class="t">第${s.n}幕</div>
+        <button class="btn ghost sm" data-vregen="${s.n}" ${sceneActive ? 'disabled' : ''}>✨ 新生成此幕</button>
       </div><div class="video-cards">`;
-      for (const v of recs) html += renderVideoCard(v);
+      if (recs.length) {
+        for (const v of recs) html += renderVideoCard(v);
+      } else {
+        // 版本删光后的空位：保留这一幕的视频槽位，方便直接重新生成
+        html += `<div class="video-box" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:120px;background:#fbf6ee;border:1.5px dashed #e3d5c0;border-radius:10px;color:#9a8a7d">
+          <div style="font-size:30px">🎬</div>
+          <div style="font-size:13px;text-align:center">此幕视频还没有生成<br><span style="font-size:12px">点上方「✨ 新生成此幕」即可重新生成</span></div>
+        </div>`;
+      }
       html += '</div></div>';
     }
     const orphan = groups.get(0);
@@ -707,6 +810,43 @@ function renderVideosHTML(p) {
   return html;
 }
 
+function st2(ov) {
+  if (!ov) return '';
+  if (ov.i === '🎬') return 'bar';
+  if (ov.i === '📡') return 'spin';
+  return '';
+}
+
+// 字幕行切分（与 SRT 生成规则一致）：先按句子结束标点切整句；超过 10 字（按中文折算，
+// 中文按汉字数、英文按 2 字母≈1 字）的再按逗号/冒号拆，短句整句保留
+function shortSubLines(text) {
+  if (!text) return [];
+  const clean = x => x.trim().replace(/^["'“”‘’«»]+/g, '');
+  const zhLen = s => {
+    const cn = (s.match(/[\u4e00-\u9fff]/g) || []).length;
+    if (cn) return cn;
+    return Math.ceil(((s.match(/[A-Za-z0-9]/g) || []).length) / 2);
+  };
+  const t = String(text).trim();
+  const parts = t.match(/[^.!?。！？]+[.!?。！？]+["'“”‘’«»]*/g) || [];
+  const tail = t.slice(parts.join('').length).trim();
+  if (tail) parts.push(tail);
+  const out = [];
+  for (const p of parts) {
+    const s = clean(p);
+    if (!s) continue;
+    if (zhLen(s) > 10) {
+      const frags = s.match(/[^,，:：;；]+[,，:：;；]+["'“”‘’«»]*/g) || [];
+      const ft = s.slice(frags.join('').length).trim();
+      if (ft) frags.push(ft);
+      const picked = frags.map(clean).filter(Boolean);
+      if (picked.length) { out.push(...picked); continue; }
+    }
+    out.push(s);
+  }
+  return out;
+}
+
 function renderVideoCard(v) {
   const center = v.center ? '第' + v.center + '幕' : '视频';
   const idxs = v.scene_idxs || [];
@@ -715,9 +855,8 @@ function renderVideoCard(v) {
   const done = !!(v.url && ['completed', 'succeeded', 'done', 'success'].includes(v.status));
   const failed = ['failed', 'error', 'canceled'].includes(v.status) || (v.error && !done);
   const running = !done && !failed && !isQueued;
-  const confirmed = !!v.confirmed;
 
-  // 该幕台词（中英）——视频画面上叠加显示
+  // 该幕台词（中英）——视频画面上叠加显示（长句切成短句，最多显示两行）
   let subEn = '', subZh = '';
   if (v.center && state.project) {
     const s = (state.project.scenes || []).find(x => x.n === v.center);
@@ -726,31 +865,65 @@ function renderVideoCard(v) {
       subZh = (s.text && s.text !== subEn) ? s.text : '';
     }
   }
+  const subEnLines = shortSubLines(subEn);
+  const subZhLines = shortSubLines(subZh);
 
   let statusText = '';
-  if (isQueued) statusText = '⏳ 等待提交中…';
-  else if (running) {
-    if (v.status === 'processing' || v.progress > 0) statusText = '生成中 ' + v.progress + '%';
-    else statusText = '排队中';
+  let elapsedMin = '';
+  if (v.created_at) {
+    const mins = Math.max(1, Math.round((Date.now() - new Date(String(v.created_at).replace(/-/g, '/')).getTime()) / 60000));
+    elapsedMin = ' · 已等待 ' + mins + ' 分钟';
   }
+  if (isQueued) statusText = '⏳ 排队等待提交';
+  else if (running) {
+    if (v.status === 'submitting') statusText = '📡 正在提交任务';
+    else if (v.progress > 0) statusText = '🎬 生成中 ' + v.progress + '%' + elapsedMin;
+    else statusText = '🎬 已受理，等待平台分配' + elapsedMin;
+  }
+  // 未完成状态的大浮层（一眼看清哪张在排队/提交/生成）
+  const OV = isQueued ? { i: '⏳', t: '排队等待生成', bg: 'rgba(100,100,100,.82)' }
+    : (v.status === 'submitting' ? { i: '📡', t: '正在提交任务…', bg: 'rgba(33,110,185,.82)' }
+    : (running ? { i: '🎬', t: '正在生成 ' + Math.max(3, v.progress || 0) + '%', bg: 'rgba(255,107,53,.85)' } : null));
+  const clickMark = pendingVideoClicks.has('t:' + (v.task || '')) || pendingVideoClicks.has('c' + (v.center || 0));
+  // 新完成的视频（本次页面加载期间完成，且用户还没点击查看过）→ 绿框标识
+  let freshDone = false;
+  if (done) {
+    const cAt = v.completed_at ? new Date(String(v.completed_at).replace(/-/g, '/')).getTime() : 0;
+    const seen = state.project ? loadSeen(state.project.id) : null;
+    freshDone = ((cAt && cAt > (window.__pageLoadMs || 0)) || freshDoneVideos.has(v.task || ('c' + (v.center || 0))))
+      && (!seen || !seen.has(v.task));  // 已点击查看过的（含历史记录）不再显示"刚完成"
+  }
+  const greenFrame = freshDone ? 'outline:3px solid #4caf50;outline-offset:2px;' : '';
 
-  return `<div class="video-box${confirmed ? ' confirmed' : ''}" data-task="${esc(v.task || '')}">
+  return `<div class="video-box" data-task="${esc(v.task || '')}">
     <div class="video-head">
-      <div class="t">🎞 ${esc(center)}${chain ? ' <span class="muted" style="font-weight:400">衔接 ' + esc(chain) + '</span>' : ''}${confirmed ? ' <span class="badge-ok">✅ 已选用</span>' : ''}</div>
+      <div class="t">🎞 ${esc(center)}${chain ? ' <span class="muted" style="font-weight:400">衔接 ' + esc(chain) + '</span>' : ''}</div>
       <div class="video-status">${done ? '✅ 已完成' : (isQueued ? '⏳ 等待中' : (failed ? '❌ 失败' : (running ? statusText : '')))}</div>
     </div>
-    ${isQueued ? '<div class="progress"><i style="width:5%"></i></div>' : ''}
-    ${running ? '<div class="progress"><i style="width:' + Math.max(3, v.progress || 0) + '%"></i></div>' : ''}
-    ${done ? '<div style="position:relative">' +
+    ${!done && !failed ? `<div style="position:relative;aspect-ratio:16/9;background:#f4ecdf;border-radius:10px;overflow:hidden;margin-bottom:8px;${greenFrame}">
+      <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:${OV ? OV.bg : 'rgba(0,0,0,.05)'};color:#fff">
+        ${OV ? `<div style="font-size:36px">${OV.i}</div>
+          <div style="font-weight:700;font-size:15px">${OV.t}</div>
+          ${st2(OV) ? '<div class="spinner" style="border:3px solid rgba(255,255,255,.4);border-top-color:#fff;width:26px;height:26px"></div>' : ''}
+          <div style="font-size:12px;opacity:.92">完成后自动替换这一格</div>`
+        : (clickMark ? '<div style="font-weight:700;font-size:14px;color:#8a6d50">📨 已提交请求，队列处理中…</div>'
+                     : '<span class="muted" style="font-size:12px">' + esc(statusText || '') + '</span>')}
+      </div>
+      ${st2(OV) === 'bar' ? '<div style="position:absolute;left:0;right:0;bottom:0;height:8px;background:rgba(255,255,255,.35)"><i style="display:block;height:100%;width:' + Math.max(3, v.progress || 0) + '%;background:#ff6b35"></i></div>' : ''}
+    </div>`
+      : (isQueued ? '<div class="progress"><i style="width:5%"></i></div>'
+        : (running ? '<div class="progress"><i style="width:' + Math.max(3, v.progress || 0) + '%"></i></div>' : ''))}
+    ${done ? '<div ' + (freshDone ? 'class="fresh-frame" ' : '') + 'style="position:relative">' +
       '<video controls src="' + esc(v.url) + '" preload="metadata"></video>' +
-      (subEn ? '<div style="position:absolute;left:0;right:0;bottom:0;padding:26px 10px 8px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;text-align:center;pointer-events:none">' +
-        '<div style="font-size:15px;font-weight:600;line-height:1.35">' + esc(subEn) + '</div>' +
-        (subZh ? '<div style="font-size:12px;opacity:.85;line-height:1.3;margin-top:2px">' + esc(subZh) + '</div>' : '') +
+      (freshDone ? '<span class="fresh-badge" style="position:absolute;top:6px;left:6px;z-index:4;background:#4caf50;color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:12px">🆕 刚完成</span>' : '') +
+      (subEnLines.length ? '<div style="position:absolute;left:0;right:0;bottom:0;padding:26px 10px 8px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;text-align:center;pointer-events:none">' +
+        '<div style="font-size:15px;font-weight:600;line-height:1.35">' + subEnLines.slice(0, 2).map(esc).join('<br>') + (subEnLines.length > 2 ? ' …' : '') + '</div>' +
+        (subZhLines.length ? '<div style="font-size:12px;opacity:.85;line-height:1.3;margin-top:2px">' + subZhLines.slice(0, 2).map(esc).join('<br>') + (subZhLines.length > 2 ? ' …' : '') + '</div>' : '') +
       '</div>' : '') +
+      (clickMark ? '<div style="position:absolute;inset:0;z-index:5;background:rgba(33,110,185,.55);display:flex;align-items:center;justify-content:center"><span style="background:#fff;color:#216eb9;font-weight:700;font-size:14px;padding:6px 16px;border-radius:22px;box-shadow:0 2px 10px rgba(0,0,0,.25)">✏️ 修改已加入队列，排队生成中…</span></div>' : '') +
     '</div>' : ''}
     ${failed ? '<p class="muted" style="font-size:12px;color:#d9534f;margin:0 0 8px">' + esc(v.error || '生成失败') + '</p><button class="btn danger sm" data-vretry="' + esc(v.task || '') + '">🔁 重试</button>' : ''}
     ${(done || failed) && v.task ? '<div class="video-actions">' +
-      (done ? '<button class="btn sm ' + (confirmed ? 'ok' : 'ghost') + '" data-vconfirm="' + esc(v.task) + '">' + (confirmed ? '✅ 已选用此版' : '⭐ 选用此版') + '</button>' : '') +
       '<button class="btn sm ghost" data-vedit="' + esc(v.task) + '" data-vmode="modify">✏️ 修改</button>' +
       '<button class="btn sm ghost" data-vedit="' + esc(v.task) + '" data-vmode="regen">🔄 重新生成</button>' +
       '<button class="btn sm danger" data-vdel="' + esc(v.task) + '">🗑️ 删除</button>' +
@@ -802,6 +975,7 @@ async function runQueuedOps() {
   const ops = queuedOps.slice();
   let i = 0;
   queueRunning = true;
+  localStorage.setItem('ess_qrun_' + p.id, '1');
   renderProjectView();
   try {
     for (const op of ops) {
@@ -809,13 +983,23 @@ async function runQueuedOps() {
       const key = op.n + ':' + (op.photoIdx || 0);
       busyScenes.add(key);      // 只有这张照片转圈
       renderProjectView();
-      if (op.type === 'add') {
-        await api(`/api/projects/${p.id}/scenes`, { method: 'POST', body: { n: op.n, add: true, prompt_en: op.prompt || '' } });
-      } else if (op.type === 'modify') {
-        await api(`/api/projects/${p.id}/scenes/modify`, { method: 'POST', body: { n: op.n, instruction: op.instruction, photo_idx: op.photoIdx || 0 } });
-      } else {
-        await api(`/api/projects/${p.id}/scenes`, { method: 'POST', body: { n: op.n, photo_idx: op.photoIdx || 0 } });
+      // 每项 10 分钟兜底超时：外部生图服务慢/挂时，不让队列无限等下去（服务端自己有总预算更快报错）
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 10 * 60 * 1000);
+      try {
+        if (op.type === 'add') {
+          await api(`/api/projects/${p.id}/scenes`, { method: 'POST', body: { n: op.n, add: true, prompt_en: op.prompt || '' }, signal: ctrl.signal });
+        } else if (op.type === 'modify') {
+          await api(`/api/projects/${p.id}/scenes/modify`, { method: 'POST', body: { n: op.n, instruction: op.instruction, photo_idx: op.photoIdx || 0 }, signal: ctrl.signal });
+        } else {
+          await api(`/api/projects/${p.id}/scenes`, { method: 'POST', body: { n: op.n, photo_idx: op.photoIdx || 0 }, signal: ctrl.signal });
+        }
+      } catch (e) {
+        const aborted = e && e.name === 'AbortError';
+        clearTimeout(timer);
+        throw new Error(aborted ? '等了好久还没完成，已停止等待。服务端可能仍在后台生成，稍后刷新查看' : e.message);
       }
+      clearTimeout(timer);
       busyScenes.delete(key);
       queuedOps.shift();        // 完成一张移除一条，徽章同步消失
       const d = await api('/api/projects/' + p.id);
@@ -833,6 +1017,7 @@ async function runQueuedOps() {
     renderProjectView();
   } finally {
     queueRunning = false;
+    localStorage.removeItem('ess_qrun_' + p.id);
     renderProjectView();
   }
 }
@@ -998,25 +1183,36 @@ function confirmDeletePhoto(n, photoIdx) {
 }
 
 // 删除某一视频版本（确认后从列表移除）
-function confirmDeleteVideo(task) {
+let deletingTasks = new Set();  // 删除中的视频任务，防连点重复提交
+async function confirmDeleteVideo(task) {
   const p = state.project;
   if (!p || !task) return;
-  modal(`<h3>🗑️ 删除这个视频版本？</h3>
-    <p>删除后无法恢复。若它是「已选用」版本，该幕将没有选中视频。</p>
+  modal(`<h3>🗑️ 删除这个视频？</h3>
+    <p>删除后该幕将没有视频，可随时点「✨ 新生成此幕」重新生成。</p>
     <div class="modal-actions"><button class="btn ghost" id="m-cancel">取消</button>
     <button class="btn danger" id="m-ok">确定删除</button></div>`);
   $('#m-cancel').addEventListener('click', closeModal);
   $('#m-ok').addEventListener('click', async () => {
     closeModal();
+    if (deletingTasks.has(task)) return; // 防连点：同一任务只提交一次
+    deletingTasks.add(task);
     try {
       await api(`/api/projects/${p.id}/videos/remove`, { method: 'POST', body: { task } });
+      toast('视频已删除');
+    } catch (e) {
+      // 记录已被删掉（重复点击/多标签页/后台已替换任务）→ 删除目标已达成，按成功处理
+      const msg = e.message || '';
+      if (msg.includes('找不到该视频') || msg.includes('视频任务不存在')) toast('视频已删除');
+      else toast(msg);
+    } finally {
+      deletingTasks.delete(task);
+    }
+    // 无论成败都重新拉取项目，界面与服务端保持一致
+    try {
       const d = await api('/api/projects/' + p.id);
       state.project = d.project;
-      toast('视频已删除');
-      renderProjectView();
-    } catch (e) {
-      toast(e.message);
-    }
+    } catch (e2) { /* 刷新失败保持原状 */ }
+    renderProjectView();
   });
 }
 
@@ -1163,6 +1359,87 @@ async function genStoryPdf() {
   }
 }
 
+/* ---------------- 配音与双语字幕 ---------------- */
+async function uploadVoiceover() {
+  const p = state.project;
+  if (!p || busyVoice) return;
+  if (!voiceFiles.length) { toast('请先选择音频文件（可多选）'); return; }
+  busyVoice = true;
+  renderProjectView();
+  try {
+    let lastDur = 0;
+    for (const f of voiceFiles) {
+      const d = await new Promise(res => {
+        const a = new Audio(URL.createObjectURL(f));
+        a.addEventListener('loadedmetadata', () => res(a.duration || 0));
+        a.addEventListener('error', () => res(0));
+        setTimeout(() => res(0), 5000);
+      });
+      const url = `/api/projects/${p.id}/voiceover?name=${encodeURIComponent(f.name)}&duration=${d || 0}` + (TOKEN ? '&token=' + encodeURIComponent(TOKEN) : '');
+      const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/octet-stream' }, body: f });
+      let resp = null;
+      try { resp = await r.json(); } catch (e) { /* ignore */ }
+      if (!r.ok || (resp && resp.ok === false)) throw new Error((resp && resp.error) || ('HTTP ' + r.status));
+      lastDur = resp.duration || d || 0;
+    }
+    localStorage.removeItem('ess_voicedur_' + p.id);
+    toast(`已上传并拼接 ${voiceFiles.length} 段配音 ✅ 总时长约 ${Math.round(lastDur)} 秒`);
+    const upd = await api('/api/projects/' + p.id);
+    state.project = upd.project;
+  } catch (e) {
+    toast(e.message);
+  } finally {
+    busyVoice = false;
+    voiceFiles = [];
+    renderProjectView();
+  }
+}
+
+async function clearVoiceover() {
+  const p = state.project;
+  if (!p || busyVoice) return;
+  busyVoice = true;
+  renderProjectView();
+  try {
+    await api(`/api/projects/${p.id}/voiceover/clear`, { method: 'POST', body: {} });
+    localStorage.removeItem('ess_voicedur_' + p.id);
+    toast('已清空配音分段，可重新上传');
+    const upd = await api('/api/projects/' + p.id);
+    state.project = upd.project;
+  } catch (e) {
+    toast(e.message);
+  } finally {
+    busyVoice = false;
+    voiceFiles = [];
+    renderProjectView();
+  }
+}
+
+async function genSubtitles() {
+  const p = state.project;
+  if (!p || busyVoice) return;
+  busyVoice = true;
+  renderProjectView();
+  try {
+    const d = await api(`/api/projects/${p.id}/subtitles`, { method: 'POST', body: {} });
+    toast(`双语字幕已生成 ✅ 共 ${d.lines} 条，开始下载`);
+    const url = `/audio?project=${encodeURIComponent(p.id)}&file=${encodeURIComponent(d.file)}&download=1` + (TOKEN ? '&token=' + encodeURIComponent(TOKEN) : '');
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = d.file;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    const upd = await api('/api/projects/' + p.id);
+    state.project = upd.project;
+  } catch (e) {
+    toast(e.message);
+  } finally {
+    busyVoice = false;
+    renderProjectView();
+  }
+}
+
 /* ---------------- 一键收集素材 ---------------- */
 function openCollectModal() {
   const p = state.project;
@@ -1174,7 +1451,7 @@ function openCollectModal() {
     <p class="label">把项目素材整理拷贝到下面的文件夹（剪辑用，同名文件会覆盖）：</p>
     <div class="muted" style="font-size:12px;line-height:1.9;margin-bottom:10px">
       📁 图片\\ —— 每幕全部照片（第01幕_图1.png …）<br>
-      📁 视频\\ —— 已完成的视频（第01幕.mp4，多版本 _v2/_v3）<br>
+      📁 视频\\ —— 已完成的视频（第01幕.mp4，每幕一个）<br>
       📁 单词卡\\ —— 单词卡片图（01_fireman.jpg）<br>
       📄 英文台词.txt —— 每幕英文 + 中文对照<br>
       📄 英文汇总.txt —— 纯英文连读版（配音/贴字幕用）
@@ -1327,6 +1604,14 @@ function scenePhotosArr(p, scene) {
   return scene.img_url ? [{ file: scene.file, img_url: scene.img_url, updated_at: scene.updated_at }] : [];
 }
 
+function sceneVideoPicks(s, count) {
+  // 该幕上次生成视频时选用的照片顺序（持久化在 video_picks）；无效索引过滤后回退默认首尾
+  const phs = (count !== undefined) ? count : null;
+  const vp = (s.video_picks || []).filter(i => phs === null || i < phs);
+  if (vp.length) return vp;
+  return phs !== null && phs > 1 ? [0, phs - 1] : [0];
+}
+
 function photoPickerHTML(p, scene, initial, prefix) {
   const photos = scenePhotosArr(p, scene);
   if (!photos.length) return '';
@@ -1389,9 +1674,11 @@ function openVideoBatchModal() {
   const scenes = p.scenes || [];
   let rows = '';
   for (const s of scenes) {
-    if (!scenePhotosArr(p, s).length) continue;
-    rows += `<div style="margin-bottom:10px"><div class="label" style="margin:0 0 4px">第 ${s.n} 幕${s.no_protagonist ? '（环境气氛幕）' : ''} · 选用照片（1 张单图 / 2 张首尾帧）</div>
-      ${photoPickerHTML(p, s, [0], 'bp' + (s.n - 1))}
+    const phs = scenePhotosArr(p, s);
+    if (!phs.length) continue;
+    const pre = sceneVideoPicks(s, phs.length);
+    rows += `<div style="margin-bottom:10px"><div class="label" style="margin:0 0 4px">第 ${s.n} 幕${s.no_protagonist ? '（环境气氛幕）' : ''} · 选用照片（1 张单图 / 2 张首尾帧${phs.length > 1 ? '，已按顺序预选首尾' : ''}）</div>
+      ${photoPickerHTML(p, s, pre, 'bp' + (s.n - 1))}
       <textarea data-vp="${s.n - 1}" rows="2" style="width:100%">${esc(VIDEO_DEFAULT_PROMPT)}</textarea>
       <div style="display:flex;align-items:center;gap:8px;margin-top:4px"><span class="muted" style="font-size:12px">本幕时长</span>
       <select data-vsec="${s.n - 1}" style="width:130px">
@@ -1483,18 +1770,19 @@ async function regenVideo(n) {
   if (!s) return;
   const photos = scenePhotosArr(p, s);
   if (!photos.length) { toast('请先生成该幕的照片'); return; }
+  const rpre = sceneVideoPicks(s, photos.length);
   modal(`<h3>✨ 新生成第 ${n} 幕视频</h3>
-    <p class="label">选用照片${photos.length > 1 ? `（此幕有 ${photos.length} 张，可选其中 1-2 张）` : ''}</p>
-    ${photoPickerHTML(p, s, [0], 'rp' + n)}
-    <p class="label" style="margin-top:6px">视频提示词（可修改，英文效果更佳）</p>
-    <textarea id="r-prompt" rows="3" style="width:100%">${esc(VIDEO_DEFAULT_PROMPT)}</textarea>
+    <p class="label">选用照片${photos.length > 1 ? `（此幕有 ${photos.length} 张，已按顺序预选首尾两张）` : ''}</p>
+    ${photoPickerHTML(p, s, rpre, 'rp' + n)}
+    <p class="label" style="margin-top:6px">想怎么动？填关键词或一句话（AI 会融合成完整提示词；留空 = 默认动画效果）</p>
+    <textarea id="r-prompt" rows="2" style="width:100%" placeholder="例如：镜头推近、警灯闪烁、紧张气氛"></textarea>
     <p class="label" style="margin-top:10px">时长</p>
     <select id="r-seconds" style="width:100%">
       <option value="5">5 秒</option>
       <option value="7" selected>7 秒（推荐）</option>
       <option value="10">10 秒</option>
     </select>
-    <p class="muted" style="font-size:12px">旧版本会保留，新版本生成后可在下方挑选</p>
+    <p class="muted" style="font-size:12px">重新生成将<strong>直接替换</strong>当前视频（不再保留旧版本）</p>
     <div class="modal-actions"><button class="btn ghost" id="m-cancel">取消</button>
     <button class="btn primary" id="m-ok">开始生成</button></div>`);
   $('#m-cancel').addEventListener('click', closeModal);
@@ -1505,11 +1793,14 @@ async function regenVideo(n) {
     const photoIdxs = photoPickerGet('rp' + n);
     if (!photoIdxs.length) { toast('请至少选一张照片'); return; }
     closeModal();
+    pendingVideoClicks.add('c' + n);
     toast(`第 ${n} 幕视频提交中…`);
+    renderProjectView();
     try {
       await api(`/api/projects/${p.id}/videos/regen`, { method: 'POST', body: { n, prompt, seconds, photo_idxs: photoIdxs } });
       const d = await api('/api/projects/' + p.id);
       state.project = d.project;
+      pendingVideoClicks.clear();
       toast(`第 ${n} 幕新视频已排队，生成中 🎬`);
       renderProjectView();
       startPolling(p.id);
@@ -1526,7 +1817,7 @@ function openVideoEditModal(task, mode) {
   const rec = (p.videos || []).find(x => x.task === task);
   if (!rec) return;
   const isModify = mode === 'modify';
-  const curPrompt = rec.prompt || VIDEO_DEFAULT_PROMPT;
+  const curPrompt = '';  // 不再展示原提示词：用户只填修改关键词，AI 融合
   const curSeconds = { 121: 5, 169: 7, 241: 10 }[rec.num_frames] || 7;
   const opts = [5, 7, 10].map(s =>
     `<option value="${s}" ${s === curSeconds ? 'selected' : ''}>${s} 秒${s === 7 ? '（推荐）' : ''}</option>`).join('');
@@ -1548,8 +1839,8 @@ function openVideoEditModal(task, mode) {
     : '';
   modal(`<h3>${isModify ? '✏️ 修改' : '🔄 重新生成'}${vc}视频</h3>
     ${picker}
-    <p class="label" style="margin-top:6px">视频提示词（可修改，英文效果更佳）</p>
-    <textarea id="e-prompt" rows="3" style="width:100%">${esc(curPrompt)}</textarea>
+    <p class="label" style="margin-top:6px">想怎么改？填关键词或一句话（AI 会理解并融合成完整提示词；留空 = 保持原提示词）</p>
+    <textarea id="e-prompt" rows="2" style="width:100%" placeholder="例如：镜头拉远、警灯闪烁、火光映红天空、紧张气氛"></textarea>
     <p class="label" style="margin-top:10px">时长</p>
     <select id="e-seconds" style="width:100%">${opts}</select>
     <p class="muted" style="font-size:12px">生成完成后将替换当前的这一版${isModify ? '（按你的修改内容生成）' : '（按现有提示词重新生成，也可顺手改）'}</p>
@@ -1563,11 +1854,14 @@ function openVideoEditModal(task, mode) {
     const photoIdxs = sc && photos.length ? photoPickerGet('ep' + (rec.center || 0)) : null;
     if (photoIdxs !== null && !photoIdxs.length) { toast('请至少选一张照片'); return; }
     closeModal();
+    pendingVideoClicks.add('t:' + task);
     toast('覆盖生成任务提交中…');
+    renderProjectView();
     try {
       await api(`/api/projects/${p.id}/videos/replace`, { method: 'POST', body: Object.assign({ task, prompt, seconds }, photoIdxs !== null ? { photo_idxs: photoIdxs } : {}) });
       const d = await api('/api/projects/' + p.id);
       state.project = d.project;
+      pendingVideoClicks.clear();
       toast('该版本已重新排队，完成后自动替换 ✅');
       renderProjectView();
       startPolling(p.id);
@@ -1575,21 +1869,6 @@ function openVideoEditModal(task, mode) {
       toast(e.message);
     }
   });
-}
-
-// 选用/取消某一版本（同一幕互斥，边框显示确认标识）
-async function toggleConfirmVideo(taskId) {
-  const p = state.project;
-  if (!p) return;
-  try {
-    await api(`/api/projects/${p.id}/videos/confirm`, { method: 'POST', body: { task: taskId } });
-    const d = await api('/api/projects/' + p.id);
-    state.project = d.project;
-    renderProjectView();
-    toast('已更新选用的视频版本 ✅');
-  } catch (e) {
-    toast(e.message);
-  }
 }
 
 function startPolling(id) {
@@ -1611,9 +1890,15 @@ async function pollVideos(id) {
     const fresh = d.project;
     const olds = new Set(Object.keys(state.knownVideoStatus));
     for (const v of fresh.videos || []) {
+      const old2 = state.knownVideoStatus[v.task];
       state.knownVideoStatus[v.task] = v.status;
-      if (!olds.has(v.task) && ['completed', 'succeeded', 'done'].includes(v.status)) {
+      const doneNow = ['completed', 'succeeded', 'done', 'success'].includes(v.status);
+      if (!olds.has(v.task) && doneNow) {
         toast('视频生成完成 🎉 可以预览了');
+      }
+      if (old2 && !doneNow && doneNow === false) { /* noop */ }
+      if (old2 && !['completed', 'succeeded', 'done', 'success'].includes(old2) && doneNow) {
+        freshDoneVideos.add(v.task);  // 本次轮询期间完成 → 绿框标识
       }
     }
     state.project = fresh;

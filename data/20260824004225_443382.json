@@ -29,16 +29,16 @@
     }
   ],
   "story": "森林里住着一只名叫阿布的小松鼠，他是一名英勇的消防员。\n\n清晨，阿布在消防站里检查他的红色头盔和反光背心，准备迎接新的一天。\n\n突然，刺耳的警报声响彻森林——原来是小兔子家的厨房着火了！\n\n阿布立刻跳上他的消防车，大声喊道：\"消防车，快出发！\"\n\n消防车一路闪烁警灯，\"滴滴滴\"地驶向小兔子家。\n\n到了现场，阿布看到浓烟滚滚，他大声说：\"这是紧急情况，我们要马上行动！\"\n\n阿布迅速连接水龙带，\"哗啦啦\"一大片水柱喷向火焰。\n\n不一会儿，火被扑灭了，小兔子感激地说：\"谢谢你，消防员阿布！\"\n\n阿布擦擦汗，开心地笑了，又守护了森林的安全。\n\n最后，阿布站在消防车旁，自豪地说：\"我是小松鼠消防员，fireman！我的fire truck，随时准备保护大家！\"",
-  "story_en": "In the forest, there lives a little squirrel. His name is Abu. Abu is a brave fireman. (fireman!) In the morning, Abu checks his red helmet. He checks his shine vest. Abu is ready for a new day. Suddenly, a loud alarm sounds! The rabbit's kitchen is on fire! Abu jumps into his fire truck fast. He shouts, \"Fire truck, let's go!\" (fire truck!) The fire truck flashes its lights. Beep beep beep! Abu arrives. He sees thick smoke. \"Emergency! Let's act now!\" Abu connects the water hose. Splash! Water goes on the fire. Soon the fire is out. The rabbit says, \"Thank you, fireman Abu!\" Abu wipes his sweat. He smiles happily. He protects the forest again. At last, Abu stands by his truck. He says, \"I am a fireman. My fire truck is ready to help!\" Fireman! Fire truck! Repeat after me!",
+  "story_en": "In the forest, there lives a little squirrel. His name is Abu. Abu is a brave fireman.\n\nAbu is a brave firefighter. Every day, he protects the little animals in the forest.\n\nIn the morning, Abu checks his red helmet. He checks his shiny vest.\n\nAbu is ready for a new day of training.\n\nSuddenly, a loud alarm sounds! The rabbit's kitchen is on fire!\n\nThe little rabbit kitchen was on fire!\n\nAbu jumps into his fire truck fast. He shouts, 'Fire truck, let's go!'\n\nThe fire truck flashes its lights. Beep beep beep!\n\nAbu arrives. He sees thick smoke. 'Emergency! Let's act now!'\n\nAbu connects the water hose. Splash! Water goes on the fire.\n\nSoon the fire is out. The rabbit says, 'Thank you, fireman Abu!'\n\nAbu wipes his sweat. He smiles happily. He protects the forest again.\n\n小朋友们，跟我读！fireman，fire truck，emergency！你们真棒！（每个单词之间停顿1秒）",
   "scenes": [
     {
       "n": 1,
       "text": "森林里住着一只名叫阿布的小松鼠，",
       "text_en": "In the forest, there lives a little squirrel. His name is Abu. Abu is a brave fireman.",
-      "prompt_en": "A cute cartoon red squirrel wearing a firefighter uniform and helmet, standing proudly in a sunny forest, storybook illustration style, soft pastel colors",
-      "img_url": "https://platform-outputs.agnes-ai.space/images/i2i/task_q9NdiqDgEQEsruC90yzQESAXWbDATKnL/output.png",
-      "file": "s01_1787895380_0.png",
-      "updated_at": "2026-08-28 13:36:55",
+      "prompt_en": "A cute cartoon red squirrel wearing a firefighter uniform and helmet, standing proudly in a sunny forest with a gentle closed-mouth smile, rosy cheeks, big expressive eyes, storybook illustration style, soft pastel colors, warm golden lighting, complete and well-composed scene",
+      "img_url": "https://platform-outputs.agnes-ai.space/images/i2i/task_jrmTXuwxeUHDxvRIDufhpvKmW6NQ13Mh/output.png",
+      "file": "s01_1788186862_0.png",
+      "updated_at": "2026-08-31 22:35:02",
       "end_img_url": "https://platform-outputs.agnes-ai.space/images/t2i/task_vUsi8wMPVpZ3yTcPsNmfBGBs0cag3LSi/output_1365f2ea9b7c461ca2f00825d0a402b4.png",
       "end_file": "s01e_1787754932.png",
       "end_prompt_en": "A cute cartoon red squirrel wearing a firefighter uniform and helmet, standing proudly in a sunny forest, children's book illustration style, soft pastel colors, the same scene and the same character, but a moment later: the action has just finished and reached its final state, character in a dynamic finishing pose, consistent outfit and colors",
@@ -49,49 +49,61 @@
       "cf_end_url": "https://platform-outputs.agnes-ai.space/images/t2i/task_m0W9Aj6q8wOLoaGFSt2RyujHEdu8goLT/output_83986fbd141f497f97fe0e75a11952fa.png",
       "photos": [
         {
-          "file": "s01_1787895380_0.png",
-          "img_url": "https://platform-outputs.agnes-ai.space/images/i2i/task_q9NdiqDgEQEsruC90yzQESAXWbDATKnL/output.png",
-          "prompt_en": "A cute cartoon red squirrel wearing a firefighter uniform and helmet, standing proudly in a sunny forest, storybook illustration style, soft pastel colors",
-          "updated_at": "2026-08-28 13:36:55",
+          "file": "s01_1788186862_0.png",
+          "img_url": "https://platform-outputs.agnes-ai.space/images/i2i/task_jrmTXuwxeUHDxvRIDufhpvKmW6NQ13Mh/output.png",
+          "prompt_en": "A cute cartoon red squirrel wearing a firefighter uniform and helmet, standing proudly in a sunny forest with a gentle closed-mouth smile, rosy cheeks, big expressive eyes, storybook illustration style, soft pastel colors, warm golden lighting, complete and well-composed scene",
+          "updated_at": "2026-08-31 22:35:02",
           "qc_ok": true,
-          "qc_issues": []
+          "qc_issues": [],
+          "last_op": "regen",
+          "last_op_at": "2026-08-31 22:35:02"
         }
+      ],
+      "scene_subject": {
+        "kind": "protagonist",
+        "other_en": ""
+      },
+      "video_picks": [
+        0
       ]
     },
     {
       "n": 2,
       "text": "他是一名英勇的消防员，每天都保护着森林里的小伙伴们。",
-      "text_en": "In the forest, there lives a little squirrel. His name is Abu. Abu is a brave fireman.",
+      "text_en": "Abu is a brave firefighter. Every day, he protects the little animals in the forest.",
       "prompt_en": "A cute cartoon red squirrel wearing a firefighter uniform and helmet, joyfully playing with other cute forest animals in a sunny forest, storybook illustration style, soft pastel colors, dynamic scene, 16:9 aspect ratio",
       "no_protagonist": false,
-      "img_url": "https://platform-outputs.agnes-ai.space/images/i2i/task_oOO8Hu0DzYan75MIz5QKELdgNdZPtIfD/output.png",
-      "file": "s02_1787940821_2.png",
-      "updated_at": "2026-08-29 02:13:56",
+      "img_url": "https://platform-outputs.agnes-ai.space/images/i2i/task_99UTpmWNJ2z94h4Xwn4lxIJqcGMvqwWI/output.png",
+      "file": "s02_1788187249_0.png",
+      "updated_at": "2026-08-31 22:41:16",
       "photos": [
         {
-          "file": "s02_1787940821_2.png",
-          "img_url": "https://platform-outputs.agnes-ai.space/images/i2i/task_oOO8Hu0DzYan75MIz5QKELdgNdZPtIfD/output.png",
+          "file": "s02_1788187249_0.png",
+          "img_url": "https://platform-outputs.agnes-ai.space/images/i2i/task_99UTpmWNJ2z94h4Xwn4lxIJqcGMvqwWI/output.png",
           "prompt_en": "A cute cartoon red squirrel wearing a firefighter uniform and helmet, joyfully playing with other cute forest animals in a sunny forest, storybook illustration style, soft pastel colors, dynamic scene, 16:9 aspect ratio",
-          "updated_at": "2026-08-29 02:13:56",
+          "updated_at": "2026-08-31 22:41:16",
           "qc_ok": true,
           "qc_issues": [],
           "last_op": "regen",
-          "last_op_at": "2026-08-29 02:13:56"
+          "last_op_at": "2026-08-31 22:41:16"
         }
       ],
       "scene_subject": {
         "kind": "both",
         "other_en": "other cute forest animals"
-      }
+      },
+      "video_picks": [
+        0
+      ]
     },
     {
       "n": 3,
       "text": "清晨，阿布在消防站里检查他的红色头盔和反光背心，",
       "text_en": "In the morning, Abu checks his red helmet. He checks his shiny vest.",
       "prompt_en": "A cute red squirrel firefighter wearing a firefighter uniform and yellow reflective vest, holding a yellow reflective vest in his paws, inside a wooden fire station, storybook illustration style, bright soft colors, round cute character design, simple background, 16:9 aspect ratio, warm morning light, no text, dynamic pose, natural and lively action, the same scene and the same character, but a moment later: the action has just finished and reached its final state, character in a dynamic finishing pose, consistent outfit and colors",
-      "img_url": "https://platform-outputs.agnes-ai.space/images/i2i/task_SbsZnaxLGVP7YTp6DpHbXd3DhGmakbV1/output.png",
-      "file": "s03_1787895501_0.png",
-      "updated_at": "2026-08-28 13:38:44",
+      "img_url": "https://platform-outputs.agnes-ai.space/images/i2i/task_HpSdswtaW3T5U6ji5kqmgmDFVNwZiHcg/output.png",
+      "file": "s03_1788182015_0.png",
+      "updated_at": "2026-08-31 21:13:58",
       "end_img_url": "https://platform-outputs.agnes-ai.space/images/t2i/task_iDc1KMfL45NoATnGYJmQY3sYu0QTpcfT/output_0e16a318f7ce4ad3b9bc0f6cca31c105.png",
       "end_file": "s02e_1787747119.png",
       "end_prompt_en": "A cute red squirrel firefighter wearing a firefighter uniform and yellow reflective vest, holding a yellow reflective vest in his paws, inside a wooden fire station, children's book illustration style, bright soft colors, round cute character design, simple background, 16:9 aspect ratio, warm morning light, no text, dynamic pose, natural and lively action, the same scene and the same character, but a moment later: the action has just finished and reached its final state, character in a dynamic finishing pose, consistent outfit and colors",
@@ -105,13 +117,22 @@
       },
       "photos": [
         {
-          "file": "s03_1787895501_0.png",
-          "img_url": "https://platform-outputs.agnes-ai.space/images/i2i/task_SbsZnaxLGVP7YTp6DpHbXd3DhGmakbV1/output.png",
+          "file": "s03_1788182015_0.png",
+          "img_url": "https://platform-outputs.agnes-ai.space/images/i2i/task_HpSdswtaW3T5U6ji5kqmgmDFVNwZiHcg/output.png",
           "prompt_en": "A cute red squirrel firefighter wearing a firefighter uniform and yellow reflective vest, holding a yellow reflective vest in his paws, inside a wooden fire station, storybook illustration style, bright soft colors, round cute character design, simple background, 16:9 aspect ratio, warm morning light, no text, dynamic pose, natural and lively action, the same scene and the same character, but a moment later: the action has just finished and reached its final state, character in a dynamic finishing pose, consistent outfit and colors",
-          "updated_at": "2026-08-28 13:38:44",
+          "updated_at": "2026-08-31 21:13:58",
           "qc_ok": true,
-          "qc_issues": []
+          "qc_issues": [],
+          "last_op": "regen",
+          "last_op_at": "2026-08-31 21:13:58"
         }
+      ],
+      "scene_subject": {
+        "kind": "protagonist",
+        "other_en": ""
+      },
+      "video_picks": [
+        0
       ]
     },
     {
@@ -120,28 +141,37 @@
       "text_en": "Abu is ready for a new day of training.",
       "prompt_en": "The same cute cartoon fox firefighter Abu, wearing his red helmet and shiny reflective vest, stands at the edge of an outdoor fire training ground. He looks excited and ready, with training equipment and cones visible in the background. Bright sunny morning atmosphere. Cute children's picture book illustration style.",
       "no_protagonist": false,
-      "img_url": "https://platform-outputs.agnes-ai.space/images/i2i/task_7w6hi1VQk9Vv21Q3Fk7YB3j5fk819vDS/output.png",
-      "file": "s04_1787895554_0.png",
-      "updated_at": "2026-08-28 13:39:38",
+      "img_url": "https://platform-outputs.agnes-ai.space/images/i2i/task_jmtMT5nceR0eLHIygJhz2b0v52aUjE7C/output.png",
+      "file": "s04_1788182115_0.png",
+      "updated_at": "2026-08-31 21:15:44",
       "photos": [
         {
-          "file": "s04_1787895554_0.png",
-          "img_url": "https://platform-outputs.agnes-ai.space/images/i2i/task_7w6hi1VQk9Vv21Q3Fk7YB3j5fk819vDS/output.png",
+          "file": "s04_1788182115_0.png",
+          "img_url": "https://platform-outputs.agnes-ai.space/images/i2i/task_jmtMT5nceR0eLHIygJhz2b0v52aUjE7C/output.png",
           "prompt_en": "The same cute cartoon fox firefighter Abu, wearing his red helmet and shiny reflective vest, stands at the edge of an outdoor fire training ground. He looks excited and ready, with training equipment and cones visible in the background. Bright sunny morning atmosphere. Cute children's picture book illustration style.",
-          "updated_at": "2026-08-28 13:39:38",
+          "updated_at": "2026-08-31 21:15:44",
           "qc_ok": true,
-          "qc_issues": []
+          "qc_issues": [],
+          "last_op": "regen",
+          "last_op_at": "2026-08-31 21:15:44"
         }
+      ],
+      "scene_subject": {
+        "kind": "protagonist",
+        "other_en": ""
+      },
+      "video_picks": [
+        0
       ]
     },
     {
       "n": 5,
       "text": "突然，刺耳的警报声响彻森林—",
       "text_en": "Suddenly, a loud alarm sounds! The rabbit's kitchen is on fire!",
-      "prompt_en": "A dynamic children's book illustration of a forest scene with a red alarm bell hanging from a tree branch, ringing vigorously with motion lines, cute cartoon animals with surprised expressions, wide eyes and open mouths gathered around the base of the tree, soft green forest background with simple trees and wildflowers, bright orange and yellow warm sunlight filtering through the leaves, whimsical cartoon illustration style, soft rounded character designs, simple background, warm dramatic lighting, 16:9 aspect ratio, no text, no watermark.",
-      "img_url": "https://platform-outputs.agnes-ai.space/images/t2i/task_bFngUDm8MCHVDQ6Tt3o9i0km2V6xHryA/output_b1544cebb6d44e2ca4e816edcbbada09.png",
-      "file": "s05_1787919272_2.png",
-      "updated_at": "2026-08-28 20:14:47",
+      "prompt_en": "A dynamic children's book illustration of a forest scene with a red alarm bell hanging from a tree branch, ringing vigorously with motion lines, cute cartoon animals with terrified expressions, eyes wide with fear and mouths open in screaming, some animals trembling and backing away in panic, gathered around the base of the tree, soft green forest background with simple trees and wildflowers, bright orange and yellow warm sunlight filtering through the leaves, whimsical cartoon illustration style, soft rounded character designs, simple background, warm dramatic lighting, 16:9 aspect ratio, no text, no watermark.",
+      "img_url": "https://platform-outputs.agnes-ai.space/images/t2i/task_tjDKnbKiVHaORLstQtuMp6MeVXXPrC4N/output_8b4181a5c22940b1a4e80ddd141181b2.png",
+      "file": "s05_1788184301_0.png",
+      "updated_at": "2026-08-31 21:52:06",
       "end_img_url": "https://platform-outputs.agnes-ai.space/images/t2i/task_08w57wsGXAxwThH0wMWhq4XDqNzLuRJC/output_a8c40b515f8c49c2a8fc9d8e6c5fd356.png",
       "end_file": "s03e_1787747158.png",
       "end_prompt_en": "A cute red squirrel firefighter jumping up startled inside a fire station as a wall-mounted red alarm bell rings, children's book illustration style, dynamic scene, the same scene and the same character, but a moment later: the action has just finished and reached its final state, character in a dynamic finishing pose, consistent outfit and colors",
@@ -155,16 +185,23 @@
       },
       "photos": [
         {
-          "file": "s05_1787919272_2.png",
-          "img_url": "https://platform-outputs.agnes-ai.space/images/t2i/task_bFngUDm8MCHVDQ6Tt3o9i0km2V6xHryA/output_b1544cebb6d44e2ca4e816edcbbada09.png",
-          "prompt_en": "A dynamic children's book illustration of a forest scene with a red alarm bell hanging from a tree branch, ringing vigorously with motion lines, cute cartoon animals with surprised expressions, wide eyes and open mouths gathered around the base of the tree, soft green forest background with simple trees and wildflowers, bright orange and yellow warm sunlight filtering through the leaves, whimsical cartoon illustration style, soft rounded character designs, simple background, warm dramatic lighting, 16:9 aspect ratio, no text, no watermark.",
-          "updated_at": "2026-08-28 20:14:47",
-          "qc_ok": false,
-          "qc_issues": [
-            "主体不正确"
-          ]
+          "file": "s05_1788184301_0.png",
+          "img_url": "https://platform-outputs.agnes-ai.space/images/t2i/task_tjDKnbKiVHaORLstQtuMp6MeVXXPrC4N/output_8b4181a5c22940b1a4e80ddd141181b2.png",
+          "prompt_en": "A dynamic children's book illustration of a forest scene with a red alarm bell hanging from a tree branch, ringing vigorously with motion lines, cute cartoon animals with terrified expressions, eyes wide with fear and mouths open in screaming, some animals trembling and backing away in panic, gathered around the base of the tree, soft green forest background with simple trees and wildflowers, bright orange and yellow warm sunlight filtering through the leaves, whimsical cartoon illustration style, soft rounded character designs, simple background, warm dramatic lighting, 16:9 aspect ratio, no text, no watermark.",
+          "updated_at": "2026-08-31 21:52:06",
+          "qc_ok": true,
+          "qc_issues": [],
+          "last_op": "modify",
+          "last_op_at": "2026-08-31 21:52:06"
         }
-      ]
+      ],
+      "video_picks": [
+        0
+      ],
+      "scene_subject": {
+        "kind": "other",
+        "other_en": "cute cartoon forest animals with terrified expressions gathered around a ringing alarm bell"
+      }
     },
     {
       "n": 6,
@@ -184,6 +221,9 @@
           "qc_ok": null,
           "qc_issues": []
         }
+      ],
+      "video_picks": [
+        0
       ]
     },
     {
@@ -191,9 +231,9 @@
       "text": "阿布立刻跳上他的消防车，大声喊道：消防车，快出发！",
       "text_en": "Abu jumps into his fire truck fast. He shouts, 'Fire truck, let's go!'",
       "prompt_en": "A cute cartoon squirrel firefighter stands beside a red fire truck in a sunny forest setting, surrounded by tall green trees, dappled sunlight filtering through the leaves, soft grass and wildflowers on the forest floor, bright and warm lighting, rounded adorable character design, children's picture book illustration style, vibrant soft colors, full composition, no text or watermarks",
-      "img_url": "https://platform-outputs.agnes-ai.space/images/i2i/task_qgDVMmrbHlEsaQezuvNHGevq19JO2bWI/output.png",
-      "file": "s07_1787941167_1.png",
-      "updated_at": "2026-08-29 02:19:44",
+      "img_url": "https://platform-outputs.agnes-ai.space/images/i2i/task_3deVD3fK7vhJz8vlM4TQZKyt6ge2yIOl/output.png",
+      "file": "s07_1787944367_0.png",
+      "updated_at": "2026-08-29 03:13:09",
       "end_img_url": "https://platform-outputs.agnes-ai.space/images/t2i/task_0aJ8LnxqLOhECINetDqsYEjGWBwEPvdi/output_6a73f4c87f334aeb965ea8c1b878b1a4.png",
       "end_file": "s04e_1787755108.png",
       "end_prompt_en": "A cute red squirrel firefighter with one tail, nervous worried expression, sitting inside the cab of a bright red fire truck, driving the vehicle through the forest, holding the steering wheel, children's book illustration style, action pose, vibrant colors, soft rounded character design, simple background, 16:9 aspect ratio, no text, no letters, no watermark, the same scene and the same character, but a moment later: the action has just finished and reached its final state, character in a dynamic finishing pose, consistent outfit and colors",
@@ -204,37 +244,43 @@
       "cf_end_url": "https://platform-outputs.agnes-ai.space/images/t2i/task_lPCSH6NI11fm5IkYYtFqyAKUyer4cLnh/output_ed3113ac03da4aaeb416c1ad6543fc7c.png",
       "photos": [
         {
-          "file": "s07_1787941167_1.png",
-          "img_url": "https://platform-outputs.agnes-ai.space/images/i2i/task_qgDVMmrbHlEsaQezuvNHGevq19JO2bWI/output.png",
+          "file": "s07_1787944367_0.png",
+          "img_url": "https://platform-outputs.agnes-ai.space/images/i2i/task_3deVD3fK7vhJz8vlM4TQZKyt6ge2yIOl/output.png",
           "prompt_en": "A cute cartoon squirrel firefighter stands beside a red fire truck in a sunny forest setting, surrounded by tall green trees, dappled sunlight filtering through the leaves, soft grass and wildflowers on the forest floor, bright and warm lighting, rounded adorable character design, children's picture book illustration style, vibrant soft colors, full composition, no text or watermarks",
-          "updated_at": "2026-08-29 02:19:44",
+          "updated_at": "2026-08-29 03:13:09",
           "qc_ok": true,
           "qc_issues": [],
           "last_op": "regen",
-          "last_op_at": "2026-08-29 02:19:44"
+          "last_op_at": "2026-08-29 03:13:09"
         },
         {
-          "file": "s07_1787924738_0.png",
-          "img_url": "https://platform-outputs.agnes-ai.space/images/i2i/task_W3zXec4vpEDoo7NiTesCu2h5Y9Jg9f7I/output.png",
+          "file": "s07_1788182393_0.png",
+          "img_url": "https://platform-outputs.agnes-ai.space/images/i2i/task_70ZcyGSKq9cdJrxpQyjf59ElOyKiMXWw/output.png",
           "prompt_en": "A cute red squirrel firefighter with one tail, open mouth shouting loudly, sitting inside the cab of a bright red fire truck with an enclosed roof and windows, driving the vehicle through the forest, gripping the steering wheel behind the windshield, storybook illustration style, action pose, vibrant colors, soft rounded character design, simple background, 16:9 aspect ratio, no text, no letters, no watermark, the same scene and the same character, but a moment later: the action has just finished and reached its final state, character in a dynamic finishing pose, consistent outfit and colors",
-          "updated_at": "2026-08-28 21:46:01",
+          "updated_at": "2026-08-31 21:20:30",
           "qc_ok": true,
-          "qc_issues": []
+          "qc_issues": [],
+          "last_op": "regen",
+          "last_op_at": "2026-08-31 21:20:30"
         }
       ],
       "scene_subject": {
         "kind": "protagonist",
         "other_en": ""
-      }
+      },
+      "video_picks": [
+        0,
+        1
+      ]
     },
     {
       "n": 8,
       "text": "消防车一路闪烁警灯，滴滴滴地驶向小兔子家。",
       "text_en": "The fire truck flashes its lights. Beep beep beep!",
       "prompt_en": "A red squirrel named Abu sitting in the driver's seat of a red fire truck speeding down a winding country road, wearing a firefighter uniform with reflective stripes and a red firefighter helmet slightly too big for its head, long fluffy red tail swishing behind the seat, small paws gripping the steering wheel with determined focus, big bright eyes wide with courage and urgency, tiny nose twitching slightly, mouth set in a brave focused expression, the fire truck's emergency lights flashing red and blue against wisps of pale gray smoke drifting in the air, motion lines streaking past the truck showing forward speed, a thin trail of residual smoke lingering behind, storybook illustration style, bright and soft saturated colors, cute and rounded character design with plush texture quality, simple but vivid painted background with depth of field, 16:9 aspect ratio, no text, no letters, no watermark, dynamic and lively action scene with strong sense of motion, consistent outfit and color palette throughout.",
-      "img_url": "https://platform-outputs.agnes-ai.space/images/i2i/task_qr3K6MKeuJarxmTOOUONI0NECgtxTJVS/output.png",
-      "file": "s08_1787935356_0.png",
-      "updated_at": "2026-08-29 00:43:01",
+      "img_url": "https://platform-outputs.agnes-ai.space/images/i2i/task_FihKE4N4i646oFuUSktJZWinHapszpX0/output.png",
+      "file": "s08_1787944416_0.png",
+      "updated_at": "2026-08-29 03:13:55",
       "end_img_url": "https://platform-outputs.agnes-ai.space/images/t2i/task_toMZxqHOqd5PF6YUBGkbjoBIpfnSi1eL/output_74ace6c421764e9ca29bfb9e2de95c43.png",
       "end_file": "s05e_1787747237.png",
       "end_prompt_en": "A red fire truck driving through a green forest with flashing lights and siren, a cute red squirrel firefighter visible in the driver seat, children's book illustration style, the same scene and the same character, but a moment later: the action has just finished and reached its final state, character in a dynamic finishing pose, consistent outfit and colors",
@@ -248,27 +294,32 @@
       },
       "photos": [
         {
-          "file": "s08_1787935356_0.png",
-          "img_url": "https://platform-outputs.agnes-ai.space/images/i2i/task_qr3K6MKeuJarxmTOOUONI0NECgtxTJVS/output.png",
+          "file": "s08_1787944416_0.png",
+          "img_url": "https://platform-outputs.agnes-ai.space/images/i2i/task_FihKE4N4i646oFuUSktJZWinHapszpX0/output.png",
           "prompt_en": "A red squirrel named Abu sitting in the driver's seat of a red fire truck speeding down a winding country road, wearing a firefighter uniform with reflective stripes and a red firefighter helmet slightly too big for its head, long fluffy red tail swishing behind the seat, small paws gripping the steering wheel with determined focus, big bright eyes wide with courage and urgency, tiny nose twitching slightly, mouth set in a brave focused expression, the fire truck's emergency lights flashing red and blue against wisps of pale gray smoke drifting in the air, motion lines streaking past the truck showing forward speed, a thin trail of residual smoke lingering behind, storybook illustration style, bright and soft saturated colors, cute and rounded character design with plush texture quality, simple but vivid painted background with depth of field, 16:9 aspect ratio, no text, no letters, no watermark, dynamic and lively action scene with strong sense of motion, consistent outfit and color palette throughout.",
-          "updated_at": "2026-08-29 00:43:01",
+          "updated_at": "2026-08-29 03:13:55",
           "qc_ok": true,
-          "qc_issues": []
+          "qc_issues": [],
+          "last_op": "regen",
+          "last_op_at": "2026-08-29 03:13:55"
         }
       ],
       "scene_subject": {
         "kind": "protagonist",
         "other_en": ""
-      }
+      },
+      "video_picks": [
+        0
+      ]
     },
     {
       "n": 9,
       "text": "到了现场，阿布看到浓烟滚滚，他大声说：这是紧急情况，我们要马上行动！",
       "text_en": "Abu arrives. He sees thick smoke. 'Emergency! Let's act now!'",
-      "prompt_en": "A heartwarming children's storybook illustration of a red squirrel firefighter standing bravely in front of a house that has been burned, with wisps of gray residual smoke still rising from the charred structure, the squirrel wearing a tiny firefighter helmet and uniform, paws resting calmly at its sides with no equipment held, a cute white rabbit character peeking worriedly from the damaged doorway in the background, both characters featured in the same scene, soft diffused lighting with warm amber and golden tones reflecting off the smoky atmosphere, warm soft pastel colors, round cute character design, simple composition, quiet aftermath moment, 16:9 widescreen format, no text or watermarks, clean and professional storybook illustration style",
-      "img_url": "https://platform-outputs.agnes-ai.space/images/i2i/task_MbiK5LoJxutEYNbfZL1NWgvpTb18sNJT/output.png",
-      "file": "s09_1787935470_0.png",
-      "updated_at": "2026-08-29 00:44:57",
+      "prompt_en": "A heartwarming children's storybook illustration of a cute white rabbit firefighter bravely standing in front of a house engulfed in flames, bright orange and yellow fire visible through the windows and roof, thick gray and white smoke billowing upward, the rabbit wearing a tiny firefighter helmet and uniform, paws resting calmly at its sides with no equipment held, dramatic warm amber and golden firelight reflecting off the smoke-filled atmosphere, warm soft pastel colors, round cute character design, simple composition, active rescue moment, 16:9 widescreen format, no text or watermarks, clean and professional storybook illustration style",
+      "img_url": "https://platform-outputs.agnes-ai.space/images/i2i/task_WbUnpSiJWDliagziX7WjAkDAqHNcJgt1/output.png",
+      "file": "s09_1788184174_0.png",
+      "updated_at": "2026-08-31 21:49:59",
       "end_img_url": "https://platform-outputs.agnes-ai.space/images/t2i/task_9rGOVnKqwul8JVC0aIimiCoCFTyAnfLz/output_5c61f84e69854247aa14318940f0d786.png",
       "end_file": "s06e_1787747287.png",
       "end_prompt_en": "A cute red squirrel firefighter at a smoky house scene with a white rabbit peeking worriedly, children's book illustration style, dramatic but not scary, the same scene and the same character, but a moment later: the action has just finished and reached its final state, character in a dynamic finishing pose, consistent outfit and colors",
@@ -279,27 +330,32 @@
       "cf_end_url": "https://platform-outputs.agnes-ai.space/images/t2i/task_9rGOVnKqwul8JVC0aIimiCoCFTyAnfLz/output_5c61f84e69854247aa14318940f0d786.png",
       "photos": [
         {
-          "file": "s09_1787935470_0.png",
-          "img_url": "https://platform-outputs.agnes-ai.space/images/i2i/task_MbiK5LoJxutEYNbfZL1NWgvpTb18sNJT/output.png",
-          "prompt_en": "A heartwarming children's storybook illustration of a red squirrel firefighter standing bravely in front of a house that has been burned, with wisps of gray residual smoke still rising from the charred structure, the squirrel wearing a tiny firefighter helmet and uniform, paws resting calmly at its sides with no equipment held, a cute white rabbit character peeking worriedly from the damaged doorway in the background, both characters featured in the same scene, soft diffused lighting with warm amber and golden tones reflecting off the smoky atmosphere, warm soft pastel colors, round cute character design, simple composition, quiet aftermath moment, 16:9 widescreen format, no text or watermarks, clean and professional storybook illustration style",
-          "updated_at": "2026-08-29 00:44:57",
+          "file": "s09_1788184174_0.png",
+          "img_url": "https://platform-outputs.agnes-ai.space/images/i2i/task_WbUnpSiJWDliagziX7WjAkDAqHNcJgt1/output.png",
+          "prompt_en": "A heartwarming children's storybook illustration of a cute white rabbit firefighter bravely standing in front of a house engulfed in flames, bright orange and yellow fire visible through the windows and roof, thick gray and white smoke billowing upward, the rabbit wearing a tiny firefighter helmet and uniform, paws resting calmly at its sides with no equipment held, dramatic warm amber and golden firelight reflecting off the smoke-filled atmosphere, warm soft pastel colors, round cute character design, simple composition, active rescue moment, 16:9 widescreen format, no text or watermarks, clean and professional storybook illustration style",
+          "updated_at": "2026-08-31 21:49:59",
           "qc_ok": true,
-          "qc_issues": []
+          "qc_issues": [],
+          "last_op": "modify",
+          "last_op_at": "2026-08-31 21:49:59"
         }
       ],
       "scene_subject": {
         "kind": "both",
-        "other_en": "a little rabbit"
-      }
+        "other_en": "a white rabbit firefighter"
+      },
+      "video_picks": [
+        0
+      ]
     },
     {
       "n": 10,
       "text": "阿布迅速连接水龙带，哗啦啦一大片水柱喷向火焰。",
       "text_en": "Abu connects the water hose. Splash! Water goes on the fire.",
       "prompt_en": "A cute cartoon squirrel firefighter standing next to a fire truck, with a burning house in the distance, soft pastel colors, round and cute character design, simple background, 16:9 aspect ratio, dynamic and lively pose, no text, no watermark",
-      "img_url": "https://platform-outputs.agnes-ai.space/images/i2i/task_PszNrxp1rneh7qP5IagxSQuNFN0NZ2tK/output.png",
-      "file": "s10_1787935558_0.png",
-      "updated_at": "2026-08-29 00:46:15",
+      "img_url": "https://platform-outputs.agnes-ai.space/images/i2i/task_wtXL7havHfYBrBRxEUIitwe0T57KCIAv/output.png",
+      "file": "s10_1788182285_0.png",
+      "updated_at": "2026-08-31 21:18:31",
       "end_img_url": "https://platform-outputs.agnes-ai.space/images/t2i/task_yMmYIZEIDJPdBITDjBXgIa8LP52pX1MI/output_5a8b135dfc8843e8b8b686aa550a1579.png",
       "end_file": "s07e_1787747332.png",
       "end_prompt_en": "A cute red squirrel firefighter holding a fire hose spraying water onto a large burning house, children's book illustration style, action scene, bright and colorful, soft rounded shapes, clean simple background, 16:9 aspect ratio, dynamic and lively motion, the same scene and the same character, but a moment later: the action has just finished and reached its final state, character in a dynamic finishing pose, consistent outfit and colors",
@@ -310,35 +366,43 @@
       "cf_end_url": "https://platform-outputs.agnes-ai.space/images/t2i/task_yMmYIZEIDJPdBITDjBXgIa8LP52pX1MI/output_5a8b135dfc8843e8b8b686aa550a1579.png",
       "photos": [
         {
-          "file": "s10_1787935558_0.png",
-          "img_url": "https://platform-outputs.agnes-ai.space/images/i2i/task_PszNrxp1rneh7qP5IagxSQuNFN0NZ2tK/output.png",
+          "file": "s10_1788182285_0.png",
+          "img_url": "https://platform-outputs.agnes-ai.space/images/i2i/task_wtXL7havHfYBrBRxEUIitwe0T57KCIAv/output.png",
           "prompt_en": "A cute cartoon squirrel firefighter standing next to a fire truck, with a burning house in the distance, soft pastel colors, round and cute character design, simple background, 16:9 aspect ratio, dynamic and lively pose, no text, no watermark",
-          "updated_at": "2026-08-29 00:46:15",
+          "updated_at": "2026-08-31 21:18:31",
           "qc_ok": true,
-          "qc_issues": []
+          "qc_issues": [],
+          "last_op": "regen",
+          "last_op_at": "2026-08-31 21:18:31"
         },
         {
-          "file": "s10_1787895997_0.png",
-          "img_url": "https://platform-outputs.agnes-ai.space/images/i2i/task_cYl51vEIHRcjW5cHcQRtA5bMTZuM1ZjL/output.png",
+          "file": "s10_1787964559_0.png",
+          "img_url": "https://platform-outputs.agnes-ai.space/images/i2i/task_xeqkY1aMtOGlcntwi9LeSZzBPv6a974z/output.png",
           "prompt_en": "A cute red squirrel firefighter holding a fire hose spraying water onto a large burning house, storybook illustration style, action scene, bright and colorful, soft rounded shapes, clean simple background, 16:9 aspect ratio, dynamic and lively motion",
-          "updated_at": "2026-08-28 13:46:52",
+          "updated_at": "2026-08-29 08:49:42",
           "qc_ok": true,
-          "qc_issues": []
+          "qc_issues": [],
+          "last_op": "regen",
+          "last_op_at": "2026-08-29 08:49:42"
         }
       ],
       "scene_subject": {
         "kind": "protagonist",
         "other_en": ""
-      }
+      },
+      "video_picks": [
+        0,
+        1
+      ]
     },
     {
       "n": 11,
       "text": "不一会儿，火被扑灭了，小兔子感激地说：谢谢你，消防员阿布！",
       "text_en": "Soon the fire is out. The rabbit says, 'Thank you, fireman Abu!'",
       "prompt_en": "A little white rabbit standing close to a squirrel firefighter named Abu in the foreground, the rabbit looking up with wide sparkling eyes, big grateful smile, ears perked up happily, one paw raised in a cheerful gesture of thanks, wearing a small blue scarf, while Abu the squirrel firefighter, dressed in a tiny red firefighter helmet and reflective vest, smiles warmly looking down at the rabbit with kind gentle expression, one paw resting on his helmet, standing beside the little rabbit in a friendly together pose, in front of a clean safe house with faint soot marks on the walls indicating the fire has just been put out, a small fire truck parked nearby in the background with red and blue emergency lights still softly glowing, a distant faint wisp of smoke rising and dissipating into the sky, warm golden morning sunlight bathing the scene, lush green grass and soft flowers around the yard, children's book cartoon illustration style, dynamic and detailed composition with vivid action and expressive emotion, warm and heartwarming atmosphere, rounded cute character designs, bright soft colors, no text, no watermarks, complete and balanced framing.",
-      "img_url": "https://platform-outputs.agnes-ai.space/images/i2i/task_namwIU64nHtwOaTREbOLHxg2XUERBKET/output.png",
-      "file": "s11_1787935772_0.png",
-      "updated_at": "2026-08-29 00:50:10",
+      "img_url": "https://platform-outputs.agnes-ai.space/images/i2i/task_bgNm1pK8fCJN77OFmj7BP89NUE06VL0X/output.png",
+      "file": "s11_1787944552_0.png",
+      "updated_at": "2026-08-29 03:16:11",
       "end_img_url": "https://platform-outputs.agnes-ai.space/images/t2i/task_ui7pxKnjc78gENjcLve57yDqVQ2RpAkG/output_06bcf8810fa84f6a810b126c5382df6e.png",
       "end_file": "s08e_1787747379.png",
       "end_prompt_en": "A cute red squirrel firefighter hugging a grateful white rabbit in front of a safe house, children's book illustration style, warm and heartwarming scene, the same scene and the same character, but a moment later: the action has just finished and reached its final state, character in a dynamic finishing pose, consistent outfit and colors",
@@ -349,27 +413,32 @@
       "cf_end_url": "https://platform-outputs.agnes-ai.space/images/t2i/task_ui7pxKnjc78gENjcLve57yDqVQ2RpAkG/output_06bcf8810fa84f6a810b126c5382df6e.png",
       "photos": [
         {
-          "file": "s11_1787935772_0.png",
-          "img_url": "https://platform-outputs.agnes-ai.space/images/i2i/task_namwIU64nHtwOaTREbOLHxg2XUERBKET/output.png",
+          "file": "s11_1787944552_0.png",
+          "img_url": "https://platform-outputs.agnes-ai.space/images/i2i/task_bgNm1pK8fCJN77OFmj7BP89NUE06VL0X/output.png",
           "prompt_en": "A little white rabbit standing close to a squirrel firefighter named Abu in the foreground, the rabbit looking up with wide sparkling eyes, big grateful smile, ears perked up happily, one paw raised in a cheerful gesture of thanks, wearing a small blue scarf, while Abu the squirrel firefighter, dressed in a tiny red firefighter helmet and reflective vest, smiles warmly looking down at the rabbit with kind gentle expression, one paw resting on his helmet, standing beside the little rabbit in a friendly together pose, in front of a clean safe house with faint soot marks on the walls indicating the fire has just been put out, a small fire truck parked nearby in the background with red and blue emergency lights still softly glowing, a distant faint wisp of smoke rising and dissipating into the sky, warm golden morning sunlight bathing the scene, lush green grass and soft flowers around the yard, children's book cartoon illustration style, dynamic and detailed composition with vivid action and expressive emotion, warm and heartwarming atmosphere, rounded cute character designs, bright soft colors, no text, no watermarks, complete and balanced framing.",
-          "updated_at": "2026-08-29 00:50:10",
+          "updated_at": "2026-08-29 03:16:11",
           "qc_ok": true,
-          "qc_issues": []
+          "qc_issues": [],
+          "last_op": "regen",
+          "last_op_at": "2026-08-29 03:16:11"
         }
       ],
       "scene_subject": {
         "kind": "both",
         "other_en": "a little rabbit"
-      }
+      },
+      "video_picks": [
+        0
+      ]
     },
     {
       "n": 12,
       "text": "阿布擦擦汗，开心地笑了，又守护了森林的安全。",
       "text_en": "Abu wipes his sweat. He smiles happily. He protects the forest again.",
       "prompt_en": "A cute red squirrel firefighter wiping sweat from his forehead with a big happy smile, forest background, storybook illustration style, cheerful mood, the same scene and the same character, but a moment later: the action has just finished and reached its final state, character in a dynamic finishing pose, consistent outfit and colors",
-      "img_url": "https://platform-outputs.agnes-ai.space/images/i2i/task_lFmYEj2peM7aMZKIrFw2WuZbCuVpTnkq/output.png",
-      "file": "s12_1787902972_0.png",
-      "updated_at": "2026-08-28 15:43:17",
+      "img_url": "https://platform-outputs.agnes-ai.space/images/i2i/task_fxInVVgXMl7PqvfENIDxvOx9gploLWCZ/output.png",
+      "file": "s12_1788182333_0.png",
+      "updated_at": "2026-08-31 21:19:17",
       "end_img_url": "https://platform-outputs.agnes-ai.space/images/t2i/task_ilb8XKYHWWThexWntWM9Iv9w3quIG5r2/output_5be99bd2fc8f477b8de5ef8e3784b4d2.png",
       "end_file": "s09e_1787747423.png",
       "end_prompt_en": "A cute red squirrel firefighter wiping sweat from his forehead with a big happy smile, forest background, children's book illustration style, cheerful mood, the same scene and the same character, but a moment later: the action has just finished and reached its final state, character in a dynamic finishing pose, consistent outfit and colors",
@@ -380,23 +449,32 @@
       "cf_end_url": "https://platform-outputs.agnes-ai.space/images/t2i/task_ilb8XKYHWWThexWntWM9Iv9w3quIG5r2/output_5be99bd2fc8f477b8de5ef8e3784b4d2.png",
       "photos": [
         {
-          "file": "s12_1787902972_0.png",
-          "img_url": "https://platform-outputs.agnes-ai.space/images/i2i/task_lFmYEj2peM7aMZKIrFw2WuZbCuVpTnkq/output.png",
+          "file": "s12_1788182333_0.png",
+          "img_url": "https://platform-outputs.agnes-ai.space/images/i2i/task_fxInVVgXMl7PqvfENIDxvOx9gploLWCZ/output.png",
           "prompt_en": "A cute red squirrel firefighter wiping sweat from his forehead with a big happy smile, forest background, storybook illustration style, cheerful mood, the same scene and the same character, but a moment later: the action has just finished and reached its final state, character in a dynamic finishing pose, consistent outfit and colors",
-          "updated_at": "2026-08-28 15:43:17",
+          "updated_at": "2026-08-31 21:19:17",
           "qc_ok": true,
-          "qc_issues": []
+          "qc_issues": [],
+          "last_op": "regen",
+          "last_op_at": "2026-08-31 21:19:17"
         }
+      ],
+      "scene_subject": {
+        "kind": "protagonist",
+        "other_en": ""
+      },
+      "video_picks": [
+        0
       ]
     },
     {
       "n": 13,
       "text": "小朋友们，跟我读！fireman，fire truck，emergency！你们真棒！（每个单词之间停顿1秒）",
-      "text_en": "Kids, follow me! Repeat after me: fireman! fire truck! emergency! Great job! (pause 1 second between words)",
+      "text_en": "小朋友们，跟我读！fireman，fire truck，emergency！你们真棒！（每个单词之间停顿1秒）",
       "prompt_en": "The little animal protagonist stands in front of a small classroom blackboard, waving one paw and smiling warmly, teaching the words aloud to the audience, bright cheerful classroom with crayons and picture books, cute and friendly, the same scene and the same character, but a moment later: the action has just finished and reached its final state, character in a dynamic finishing pose, consistent outfit and colors",
-      "img_url": "https://platform-outputs.agnes-ai.space/images/i2i/task_6IspqcBPRSKROzk6Nmwc7az7XdkCCkye/output.png",
-      "file": "s13_1787897587_1.png",
-      "updated_at": "2026-08-28 14:13:18",
+      "img_url": "https://platform-outputs.agnes-ai.space/images/i2i/task_2Pj8VCM9pIwFL0D6WghR2KM2LaEHGZ0F/output.png",
+      "file": "s13_1787964611_0.png",
+      "updated_at": "2026-08-29 08:50:31",
       "end_img_url": "https://platform-outputs.agnes-ai.space/images/t2i/task_zDPZcS0RgT1bQOi2uCXteJfOSQ51PTUz/output_3bae59d3cf2b4a47be52acbbca396d41.png",
       "end_file": "s10e_1787747468.png",
       "end_prompt_en": "The little animal protagonist stands in front of a small classroom blackboard, waving one paw and smiling warmly, teaching children to say the words, bright cheerful classroom with crayons and picture books, cute and friendly, the same scene and the same character, but a moment later: the action has just finished and reached its final state, character in a dynamic finishing pose, consistent outfit and colors",
@@ -407,20 +485,324 @@
       "cf_end_url": "https://platform-outputs.agnes-ai.space/images/t2i/task_zDPZcS0RgT1bQOi2uCXteJfOSQ51PTUz/output_3bae59d3cf2b4a47be52acbbca396d41.png",
       "photos": [
         {
-          "file": "s13_1787897587_1.png",
-          "img_url": "https://platform-outputs.agnes-ai.space/images/i2i/task_6IspqcBPRSKROzk6Nmwc7az7XdkCCkye/output.png",
+          "file": "s13_1787964611_0.png",
+          "img_url": "https://platform-outputs.agnes-ai.space/images/i2i/task_2Pj8VCM9pIwFL0D6WghR2KM2LaEHGZ0F/output.png",
           "prompt_en": "The little animal protagonist stands in front of a small classroom blackboard, waving one paw and smiling warmly, teaching the words aloud to the audience, bright cheerful classroom with crayons and picture books, cute and friendly, the same scene and the same character, but a moment later: the action has just finished and reached its final state, character in a dynamic finishing pose, consistent outfit and colors",
-          "updated_at": "2026-08-28 14:13:18",
+          "updated_at": "2026-08-29 08:50:31",
           "qc_ok": true,
-          "qc_issues": []
+          "qc_issues": [],
+          "last_op": "regen",
+          "last_op_at": "2026-08-29 08:50:31"
         }
+      ],
+      "scene_subject": {
+        "kind": "protagonist",
+        "other_en": ""
+      },
+      "video_picks": [
+        0
       ]
     }
   ],
-  "videos": [],
+  "videos": [
+    {
+      "task": "task_0OSuTc39OgWU0iBDqpW9U0HaPDqqsB9J",
+      "created_at": "2026-08-31 20:58:32",
+      "scene_idxs": [
+        0
+      ],
+      "center": 1,
+      "img_urls": [
+        "https://platform-outputs.agnes-ai.space/images/i2i/task_soeVt4NbkOjsGXLc1gBzFZX5e3HGUYhh/output.png"
+      ],
+      "prompt": "让这张绘本画面动起来：旁白配音讲述\"森林里住着一只名叫阿布的小松鼠\"，动作轻柔自然、流畅生动，保持角色外形和服装完全一致，镜头轻微平移推拉，明亮愉快的氛围，绘本卡通风格，该幕没有对话：角色不说话，不要出现讲话般反复张合的口型，喜怒哀乐表情自然呈现，大笑哭泣时嘴巴自然张开没有问题，画面中不要出现任何文字字幕。。该幕没有对话：角色不说话，不要出现讲话般反复张合的口型；表情自然呈现",
+      "seconds": 7,
+      "num_frames": 169,
+      "frame_rate": 24,
+      "status": "completed",
+      "progress": 100,
+      "url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_0OSuTc39OgWU0iBDqpW9U0HaPDqqsB9J.mp4",
+      "error": null,
+      "last_poll": "2026-08-31 21:24:18",
+      "poll_errors": 0,
+      "completed_at": "2026-08-31 21:03:29"
+    },
+    {
+      "task": "task_B9VfUS70q0RCQ8wepcDJqpB7VtJfOvHg",
+      "created_at": "2026-08-31 20:58:41",
+      "scene_idxs": [
+        1
+      ],
+      "center": 2,
+      "img_urls": [
+        "https://platform-outputs.agnes-ai.space/images/i2i/task_odll33ycRSyzDsYtTdAygQQcUEmiz2QT/output.png"
+      ],
+      "prompt": "让这张绘本画面动起来：动作轻柔自然、流畅生动，保持角色的外形和服装完全不变，镜头轻微平移推拉，明亮愉快的氛围，绘本卡通风格。角色不说话，不要出现讲话般反复张合的口型，但喜怒哀乐表情自然呈现，大笑哭泣时嘴巴自然张开没问题。画面中不要出现任何文字和字幕。。该幕没有对话：角色不说话，不要出现讲话般反复张合的口型；表情自然呈现",
+      "seconds": 7,
+      "num_frames": 169,
+      "frame_rate": 24,
+      "status": "completed",
+      "progress": 100,
+      "url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_B9VfUS70q0RCQ8wepcDJqpB7VtJfOvHg.mp4",
+      "error": null,
+      "confirmed": false,
+      "last_poll": "2026-08-31 21:04:17",
+      "poll_errors": 0,
+      "completed_at": "2026-08-31 21:04:17"
+    },
+    {
+      "task": "task_dGjwncApo1ErRHXWvkoDNS5OK24cStop",
+      "created_at": "2026-08-31 20:58:45",
+      "scene_idxs": [
+        2
+      ],
+      "center": 3,
+      "img_urls": [
+        "https://platform-outputs.agnes-ai.space/images/i2i/task_n9ykApXnY7YGqmnDuGUvacTag2dXWFPQ/output.png"
+      ],
+      "prompt": "让这张绘本画面动起来：动作轻柔自然、流畅生动，保持角色的外形和服装完全不变，镜头轻微平移推拉，明亮愉快的氛围，绘本卡通风格，角色不说话（不要出现讲话般反复张合的口型），但喜怒哀乐表情自然呈现（大笑、哭泣时嘴巴自然张开没有问题），画面中不要出现任何文字字幕。。该幕没有对话：角色不说话，不要出现讲话般反复张合的口型；表情自然呈现",
+      "seconds": 7,
+      "num_frames": 169,
+      "frame_rate": 24,
+      "status": "completed",
+      "progress": 100,
+      "url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_dGjwncApo1ErRHXWvkoDNS5OK24cStop.mp4",
+      "error": null,
+      "confirmed": false,
+      "last_poll": "2026-08-31 21:05:14",
+      "poll_errors": 0,
+      "completed_at": "2026-08-31 21:05:14"
+    },
+    {
+      "task": "task_RT1mMULaSzwenkRdB9dIfkNi35U5W8GK",
+      "created_at": "2026-08-31 20:58:49",
+      "scene_idxs": [
+        3
+      ],
+      "center": 4,
+      "img_urls": [
+        "https://platform-outputs.agnes-ai.space/images/i2i/task_E6Ta6Y8PHbq0HwcKUncIMiYBSNr0aqJs/output.png"
+      ],
+      "prompt": "让这张绘本画面动起来：动作轻柔自然、流畅生动，保持角色的外形和服装完全不变，镜头轻微平移推拉，明亮愉快的氛围，绘本卡通风格。该幕没有对话，角色不说话，不要出现讲话般反复张合的口型，但喜怒哀乐表情自然呈现，大笑或哭泣时嘴巴张开没问题。画面中不要出现任何文字或字幕。。该幕没有对话：角色不说话，不要出现讲话般反复张合的口型；表情自然呈现",
+      "seconds": 7,
+      "num_frames": 169,
+      "frame_rate": 24,
+      "status": "completed",
+      "progress": 100,
+      "url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_RT1mMULaSzwenkRdB9dIfkNi35U5W8GK.mp4",
+      "error": null,
+      "confirmed": false,
+      "last_poll": "2026-08-31 21:08:16",
+      "poll_errors": 0,
+      "completed_at": "2026-08-31 21:08:16"
+    },
+    {
+      "task": "task_sjL6PgOC27YfPSL8YNEShBDLwtNWqxrp",
+      "created_at": "2026-08-31 20:58:53",
+      "scene_idxs": [
+        4
+      ],
+      "center": 5,
+      "img_urls": [
+        "https://platform-outputs.agnes-ai.space/images/t2i/task_tjDKnbKiVHaORLstQtuMp6MeVXXPrC4N/output_8b4181a5c22940b1a4e80ddd141181b2.png"
+      ],
+      "prompt": "绘本卡通风格画面：一只小兔子正在森林里安静地散步，忽然一阵刺耳的警报声响彻森林。动作轻柔自然、流畅生动，保持角色的外形和服装完全不变。镜头轻微平移，画面明亮愉快的氛围。该幕没有对话，角色不说话，不要出现讲话般反复张合的口型，但喜怒哀乐表情自然呈现（大笑哭泣时嘴巴张开没问题），听到警报后露出惊讶的神情，嘴巴可以自然张开。画面中不要出现任何文字或字幕。。该幕没有对话：角色不说话，不要出现讲话般反复张合的口型；表情自然呈现",
+      "seconds": 7,
+      "num_frames": 169,
+      "frame_rate": 24,
+      "status": "completed",
+      "progress": 100,
+      "url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_sjL6PgOC27YfPSL8YNEShBDLwtNWqxrp.mp4",
+      "error": null,
+      "last_poll": "2026-08-31 22:11:04",
+      "poll_errors": 0,
+      "completed_at": "2026-08-31 21:07:54"
+    },
+    {
+      "task": "task_m2viwVeVyu5tVtMkYo4vfRWEgub0zkkL",
+      "created_at": "2026-08-31 20:58:57",
+      "scene_idxs": [
+        5
+      ],
+      "center": 6,
+      "img_urls": [
+        "https://platform-outputs.agnes-ai.space/images/i2i/task_y6nAFlhmBtCw26WchSupIuWsx58uwJuy/output.png"
+      ],
+      "prompt": "让这张绘本画面动起来：动作轻柔自然、流畅生动，保持角色的外形和服装完全一致，镜头缓慢拉近，营造害怕的氛围，绘本卡通风格。角色不说话，不要出现讲话般反复张合的口型，但喜怒哀乐表情自然呈现（大笑、哭泣时嘴巴自然张开没有问题），画面中不要出现任何文字字幕。角色表现出害怕的神情，身体微微颤抖，眼睛睁大，眉毛紧锁。。该幕没有对话：角色不说话，不要出现讲话般反复张合的口型；表情自然呈现",
+      "seconds": 7,
+      "num_frames": 169,
+      "frame_rate": 24,
+      "status": "completed",
+      "progress": 100,
+      "url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_m2viwVeVyu5tVtMkYo4vfRWEgub0zkkL.mp4",
+      "error": null,
+      "last_poll": "2026-08-31 21:26:10",
+      "poll_errors": 0,
+      "completed_at": "2026-08-31 21:10:50"
+    },
+    {
+      "task": "task_VLX1PPZomwpBxZcBfB9p6c9gx7Q8XhSO",
+      "created_at": "2026-08-31 20:59:06",
+      "scene_idxs": [
+        6
+      ],
+      "center": 7,
+      "img_urls": [
+        "https://platform-outputs.agnes-ai.space/images/i2i/task_3deVD3fK7vhJz8vlM4TQZKyt6ge2yIOl/output.png",
+        "https://platform-outputs.agnes-ai.space/images/i2i/task_qDkh1luwYHDba39qiM5lbxScCLZKIZjB/output.png"
+      ],
+      "prompt": "一只圆润可爱的卡通松鼠消防员阿布，身穿红色消防制服，站在阳光明媚的森林中红色消防车旁，周围是高耸绿树和斑驳光影。镜头轻微后拉，阿布轻盈地一跃跳上消防车驾驶室，动作流畅自然。阿布坐进驾驶室，双手握住方向盘，透过挡风玻璃可见其专注神情。消防车缓缓启动，车轮转动，镜头轻微平移跟随车辆前行，穿过森林小径。阿布面向镜头方向，张嘴开始说话，嘴唇开合自然流畅，口型与台词\"消防车，快出发\"对应——先张开说\"消防车\"，再开合说\"快出发\"，最后一个字说完后嘴巴自然闭合。消防车继续平稳行驶，阳光透过树叶洒在车身上，整个画面保持明亮欢快的儿童绘本风格，无任何文字出现。。该幕角色正在说话：「消防车，快出发」——口型与这句台词对应，说完后闭合",
+      "seconds": 7,
+      "num_frames": 169,
+      "frame_rate": 24,
+      "status": "completed",
+      "progress": 100,
+      "url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_VLX1PPZomwpBxZcBfB9p6c9gx7Q8XhSO.mp4",
+      "error": null,
+      "confirmed": false,
+      "last_poll": "2026-08-31 21:11:05",
+      "poll_errors": 0,
+      "completed_at": "2026-08-31 21:11:05"
+    },
+    {
+      "task": "task_FwkKmQMF1GdMEbBzGUNBsXIeLDYMrKsI",
+      "created_at": "2026-08-31 20:59:11",
+      "scene_idxs": [
+        7
+      ],
+      "center": 8,
+      "img_urls": [
+        "https://platform-outputs.agnes-ai.space/images/i2i/task_FihKE4N4i646oFuUSktJZWinHapszpX0/output.png"
+      ],
+      "prompt": "让这张绘本画面动起来：动作轻柔自然、流畅生动，保持角色的外形和服装完全不变，镜头轻微平移推拉，明亮愉快的氛围，绘本卡通风格，该幕没有对话：角色不说话，不要出现讲话般反复张合的口型；喜怒哀乐表情自然呈现（大笑或哭泣时嘴巴张开没问题），画面中不要出现任何文字或字幕。。该幕没有对话：角色不说话，不要出现讲话般反复张合的口型；表情自然呈现",
+      "seconds": 7,
+      "num_frames": 169,
+      "frame_rate": 24,
+      "status": "completed",
+      "progress": 100,
+      "url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_FwkKmQMF1GdMEbBzGUNBsXIeLDYMrKsI.mp4",
+      "error": null,
+      "last_poll": "2026-08-31 21:28:45",
+      "poll_errors": 0,
+      "completed_at": "2026-08-31 21:11:29"
+    },
+    {
+      "task": "task_V2Hb0lBhaCmuGweoMCFIwibd9HjKA0je",
+      "created_at": "2026-08-31 20:59:20",
+      "scene_idxs": [
+        8
+      ],
+      "center": 9,
+      "img_urls": [
+        "https://platform-outputs.agnes-ai.space/images/i2i/task_x73S8r5o7PFofCx03ZXSxdwSKLamlvVh/output.png"
+      ],
+      "prompt": "让这张绘本画面动起来，消防员阿布从画面中走出来，朝着房子方向稳步走过去，动作轻柔自然、流畅生动，保持角色的外形和服装完全一致，镜头缓缓拉近并向房子方向推进前进，明亮愉快的氛围，绘本卡通风格，画面中阿布走向兔子并蹲下轻轻抱住兔子，该幕角色正在说话，嘴巴随着台词\"这是紧急情况，我们要马上行动\"自然开合，口型与这句台词对应，说完整句后闭合，说完后嘴巴闭合，其余表情自然生动，画面中不要出现任何文字字幕。。该幕角色正在说话：「这是紧急情况，我们要马上行动」——口型与这句台词对应，说完后闭合",
+      "seconds": 7,
+      "num_frames": 169,
+      "frame_rate": 24,
+      "status": "completed",
+      "progress": 100,
+      "url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_V2Hb0lBhaCmuGweoMCFIwibd9HjKA0je.mp4",
+      "error": null,
+      "last_poll": "2026-08-31 21:44:00",
+      "poll_errors": 0,
+      "completed_at": "2026-08-31 21:13:54"
+    },
+    {
+      "task": "task_LimuVzdl4TF437DF4tZoSG7wZIlVtL6r",
+      "created_at": "2026-08-31 20:59:32",
+      "scene_idxs": [
+        9
+      ],
+      "center": 10,
+      "img_urls": [
+        "https://platform-outputs.agnes-ai.space/images/i2i/task_MAo7Kc7FR9mN99kXqQHclCm748Ap7aPr/output.png",
+        "https://platform-outputs.agnes-ai.space/images/i2i/task_xeqkY1aMtOGlcntwi9LeSZzBPv6a974z/output.png"
+      ],
+      "prompt": "镜头起始于消防车旁，可爱的小松鼠消防员阿布（红色皮毛，身穿黄色消防服，头戴消防帽）站立着望向远处的燃烧房子，表情专注而勇敢。随着镜头轻微向前推进，阿布转身走向消防车，动作轻柔流畅，身体自然转动，四肢动作协调。他蹲下身子，双爪熟练地将水龙带接口与消防车出水口连接，动作沉稳迅速，眼神聚焦在操作上，随后再次站起，双手紧握水龙带，身体微微前倾蓄力。镜头随之向右平移，跟随阿布的步伐，画面逐渐拉近燃烧的房子。阿布迈出步伐向前走去，水龙带在他身后拖动，姿态稳健有力，表情坚定中带着一丝兴奋。抵达合适位置后，他双脚站稳，身体微微后仰形成发力姿势，双手将水龙带稳稳举起，水龙带喷涌出大片水柱，水花四溅，火焰在水柱冲击下逐渐减弱。整个过程中角色外形、红色皮毛、黄色消防服和消防帽始终保持完全一致，无任何变形；画面明亮温暖，色彩柔和饱和，充满愉快的绘本卡通氛围；角色表情自然生动，无说话口型，仅有专注勇敢的神态；背景简洁干净，无文字、无水印。。该幕没有对话：角色不说话，不要出现讲话般反复张合的口型；表情自然呈现",
+      "seconds": 7,
+      "num_frames": 169,
+      "frame_rate": 24,
+      "status": "completed",
+      "progress": 100,
+      "url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_LimuVzdl4TF437DF4tZoSG7wZIlVtL6r.mp4",
+      "error": null,
+      "confirmed": false,
+      "last_poll": "2026-08-31 21:13:44",
+      "poll_errors": 0,
+      "completed_at": "2026-08-31 21:13:44"
+    },
+    {
+      "task": "task_eyAQzm7J5WMiWLmJcUjRNtKQUi8Qs0h9",
+      "created_at": "2026-08-31 20:59:39",
+      "scene_idxs": [
+        10
+      ],
+      "center": 11,
+      "img_urls": [
+        "https://platform-outputs.agnes-ai.space/images/i2i/task_bgNm1pK8fCJN77OFmj7BP89NUE06VL0X/output.png"
+      ],
+      "prompt": "让这张绘本画面动起来，动作轻柔自然、流畅生动，保持角色的外形和服装完全一致，镜头轻微平移推拉，明亮愉快的氛围，绘本卡通风格，画面中小兔子说话，嘴巴要有与台词对应的口型，自然开合把这句话说完，说完后闭合并恢复微笑表情，画面中不要出现任何文字字幕。该幕角色正在说话：「谢谢你，消防员阿布」。该幕角色正在说话：「谢谢你，消防员阿布」——口型与这句台词对应，说完后闭合",
+      "seconds": 7,
+      "num_frames": 169,
+      "frame_rate": 24,
+      "status": "completed",
+      "progress": 100,
+      "url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_eyAQzm7J5WMiWLmJcUjRNtKQUi8Qs0h9.mp4",
+      "error": null,
+      "last_poll": "2026-08-31 21:30:19",
+      "poll_errors": 0,
+      "completed_at": "2026-08-31 21:15:30"
+    },
+    {
+      "task": "task_XqBOkNK7dT9gVR5NRJVoVX6cDNIXFPCe",
+      "created_at": "2026-08-31 20:59:46",
+      "scene_idxs": [
+        11
+      ],
+      "center": 12,
+      "img_urls": [
+        "https://platform-outputs.agnes-ai.space/images/i2i/task_nNrZ8Oh5H5ADXCWabkjzUhcwqVWWBkKL/output.png"
+      ],
+      "prompt": "让这张绘本画面动起来：动作轻柔自然、流畅生动，保持角色的外形和服装完全不变，镜头轻微平移推拉，明亮愉快的氛围，绘本卡通风格，角色不说话，不要出现讲话般反复张合的口型，但喜怒哀乐表情自然呈现（大笑、哭泣时嘴巴张开没问题），画面中不要出现任何文字。。该幕没有对话：角色不说话，不要出现讲话般反复张合的口型；表情自然呈现",
+      "seconds": 7,
+      "num_frames": 169,
+      "frame_rate": 24,
+      "status": "completed",
+      "progress": 100,
+      "url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_XqBOkNK7dT9gVR5NRJVoVX6cDNIXFPCe.mp4",
+      "error": null,
+      "confirmed": false,
+      "last_poll": "2026-08-31 21:17:25",
+      "poll_errors": 0,
+      "completed_at": "2026-08-31 21:17:25"
+    },
+    {
+      "task": "task_1YnYuosmMYEAimHqYTg6QdXGjMB5bT0C",
+      "created_at": "2026-08-31 20:59:50",
+      "scene_idxs": [
+        12
+      ],
+      "center": 13,
+      "img_urls": [
+        "https://platform-outputs.agnes-ai.space/images/i2i/task_2Pj8VCM9pIwFL0D6WghR2KM2LaEHGZ0F/output.png"
+      ],
+      "prompt": "让这张绘本画面动起来，动作轻柔自然、流畅生动，保持角色的外形和服装完全不变，镜头轻微平移推拉，明亮愉快的氛围，绘本卡通风格，角色正在说话，嘴巴有与台词「fireman，fire truck，emergency！你们真棒！」对应的自然说话口型，开合流畅地说完整句话后闭合，每个单词之间停顿1秒，画面中不要出现任何文字。该幕角色正在说话：「fireman，fire truck，emergency」——口型与这句台词对应，说完后闭合",
+      "seconds": 7,
+      "num_frames": 169,
+      "frame_rate": 24,
+      "status": "completed",
+      "progress": 100,
+      "url": "https://platform-outputs.agnes-ai.space/videos/agnes-video-2.5/task_1YnYuosmMYEAimHqYTg6QdXGjMB5bT0C.mp4",
+      "error": null,
+      "last_poll": "2026-08-31 21:31:15",
+      "poll_errors": 0,
+      "completed_at": "2026-08-31 21:18:24"
+    }
+  ],
   "created_at": "2026-08-24 00:42:25",
-  "updated_at": "2026-08-29 02:19:44",
-  "character": "The protagonist is a red squirrel wearing a firefighter uniform with a reflective vest and a red helmet.",
+  "updated_at": "2026-08-31 22:41:16",
+  "character": "The protagonist is a red squirrel wearing a bright red firefighter uniform with a neon yellow reflective vest and a red helmet.",
   "word_cards": [
     {
       "en": "fireman",
@@ -459,13 +841,14 @@
       "bl": 600
     }
   ],
-  "images_confirmed_at": "2026-08-28 22:57:00",
+  "images_confirmed_at": "2026-08-31 20:57:55",
   "character_refs": {
     "protagonist": {
-      "file": "character_ref_protagonist_1787907390_0.png",
-      "img_url": "https://platform-outputs.agnes-ai.space/images/t2i/task_rp0queoRDUwqdL42p4iNQK9V70s9AGaY/output_33dff0d63e2c4743a14294b4fcc66d69.png",
-      "prompt_en": "Full body standalone character design of the main character: The protagonist is a red squirrel wearing a firefighter uniform with a reflective vest and a red helmet., standing upright, front view, centered, plain light solid-color background, whole body clearly visible from head to feet, single character only, no other characters, no props, no text, children's cartoon picture book style, bright soft colors, cute rounded character design",
-      "updated_at": "2026-08-28 16:57:21",
+      "file": "character_ref_protagonist_1788187196_0.png",
+      "img_url": "https://platform-outputs.agnes-ai.space/images/t2i/task_mt4KlB7LGVccvDj9UQBD3OsZB3ptG9e7/output_6d8545dd53554cbd943cf3ea7d200ff9.png",
+      "prompt_en": "Full body standalone character design of the main character: The protagonist is a red squirrel wearing a bright red firefighter uniform with a neon yellow reflective vest and a red helmet., standing upright, front view, centered, plain light solid-color background, whole body clearly visible from head to feet, single character only, no other characters, no props, no text, mouth completely CLOSED with a gentle closed-mouth smile (no open mouth, no teeth showing), cute cartoon storybook style, bright soft colors, cute rounded character design IMPORTANT color lock (must follow exactly, do not change these colors): uniform = bright red; vest = neon yellow; helmet = red.",
+      "en": "protagonist",
+      "updated_at": "2026-08-31 22:40:11",
       "qc_ok": true,
       "qc_issues": []
     },
@@ -479,9 +862,31 @@
     }
   },
   "collect_path": "C:\\VideoCreat\\_collect_test",
-  "collect_at": "2026-08-28 21:06:26",
+  "collect_at": "2026-08-29 22:08:25",
   "story_pdf": {
-    "file": "story_1787930324.pdf",
-    "updated_at": "2026-08-28 23:18:44"
+    "file": "story_1787972415.pdf",
+    "updated_at": "2026-08-29 11:00:15"
+  },
+  "color_lock": "uniform = bright red; vest = neon yellow; helmet = red",
+  "subtitles": {
+    "file": "subtitles_1788186328.srt",
+    "lines": 41,
+    "duration": 68.05,
+    "updated_at": "2026-08-31 22:25:28"
+  },
+  "voiceover_files": [
+    {
+      "file": "voiceover_part_1788183117720.mp3",
+      "name": "8月31日.mp3",
+      "duration": 68.05,
+      "size": 1633225
+    }
+  ],
+  "voiceover": {
+    "file": "voiceover_merged_1788183118059.mp3",
+    "name": "拼接配音（1 段）",
+    "duration": 68.05,
+    "merged": true,
+    "updated_at": "2026-08-31 21:31:58"
   }
 }
